@@ -22,7 +22,6 @@ def main():
     for at in range(0, len(ram) - 44, 4):
         length, code = ram[at + 3], ram[at + 7]
         if length == 9 and code & 0xFC == 0x2C:                        # POLY_FT4
-            v = struct.unpack_from("<hh4H" "hh2BH" "hh2BH" "hh2BH", ram, at + 8 - 0)[:0] or None
             x0, y0, u0, v0, clut = struct.unpack_from("<hhBBH", ram, at + 8)
             x1, _, u1, _, tpage = struct.unpack_from("<hhBBH", ram, at + 16)
             _, y2, _, v2 = struct.unpack_from("<hhBB", ram, at + 24)

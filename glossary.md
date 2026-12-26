@@ -126,5 +126,18 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | じょうきだめ / 蒸気だめ | Steam Tank | | | |
 | じょうきふんしゅつぐち / 蒸気噴出口 | Steam Vents | | | |
 
+## Text drawn as graphics (`tools/gfx.py`)
+A list, not a table: these are labels, and `batches.py check` must not demand them in dialogue.
+- ゲゲゲの鬼太郎 逆襲!妖魔大血戦: GeGeGe no Kitaro / Counterattack! / The Great Yokai Battle (logo; save title "GeGeGe no Kitaro: Counterattack!")
+- はじめから / つづきから / ずかん / せってい / 決定: New Game / Continue / Encyclopedia / Options / OK (title menu)
+- サウンド / ステレオ / モノラル / 振動 / オン / オフ: Sound / Stereo / Mono / Rumble / On / Off (options)
+- ゲーム難易度 / かんたん / ふつう / むつかしい: Difficulty / Easy / Normal / Hard (options and results)
+- ポスト / でかける / きろく / なかま: Mailbox / Go Out / Save / Friends (menu at Kitaro's House)
+- からの手紙: Letter from ... (a Young Monk, the Mountaineers, a Woodcutter, the Mansion's Owner, a Coal Miner, the Village Children, a Hunter, a Girl, a Villager)
+- と仲間たち: & Friends (encyclopedia)
+- ひとやすみじゃ!: Break time! (pause)
+- 力尽きた回数 / 妖怪退治数 / 遊戯時間: Times Defeated / Yokai Beaten / Play Time (results)
+- たいへんよくできました / よくできました / がんばりましょう: Superb work! / Well done! / Keep trying! (results, a teacher's stamps)
+
 ## Decisions from earlier batches
 - 068.89: the game draws the △ button over the start of lines 1 and 3, so those lines start with `[x=14]` and read on from the button.

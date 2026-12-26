@@ -17,3 +17,7 @@ D1-D8 are the owner's standing answers for the unattended runs (given in the run
 | D7 | 2026-12-26 | Existing saves or states | - | None; build the debug tool |
 | D8 | 2026-12-26 | Review agent | claude, codex, opencode, antigravity | codex, through `review_agent.py` / `vqa.py` |
 | D9 | 2026-12-26 | Scenery writing (shop signs in credit art, gravestones) | redraw, leave | Agent's default: leave, it is part of the drawing. The owner can overrule |
+| D10 | 2026-12-26 | English title | translated subtitle, romanised subtitle | Agent's default: "GeGeGe no Kitaro / Counterattack! / The Great Yokai Battle"; no official English title was found, so the logo is redrawn (D5). The owner can overrule |
+| D11 | 2026-12-26 | Pun place names | literal, romaji, English pun | Agent's default: 樹怪 Spookwood, 百足村 Hundredfoot Village. The owner can overrule |
+| D12 | 2026-12-26 | Staff names without a confirmed reading | leave in Japanese, most likely reading | Agent's default: most likely reading, because credits are English (D3); listed under "Waiting on the user" in `docs/status.md` |
+| D13 | 2026-12-26 | Helper tiles in the status bar (one kanji, 18 px) | keep the kanji, short names | Agent's default: start of the name (Nuri, Ittan, Suna, Kona, Nezu, Neko); a full name does not fit, and the plaques show it in full |

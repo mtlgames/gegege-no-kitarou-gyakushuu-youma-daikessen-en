@@ -8,5 +8,5 @@ format claims on every check.
 |---|---|---|
 | [archive.md](archive.md) | disc files, `DATA.FAD` index, section types, RAM map | verified, a few types unnamed |
 | [text.md](text.md) | encoding, string tables, font, draw code, EXE strings, budgets | verified; free space is candidates |
-| [graphics.md](graphics.md) | every image with Japanese drawn in it | static sweep complete, in-game use partly toured |
+| [graphics.md](graphics.md) | every image with Japanese drawn in it | survey complete, sprite records verified, all redrawn |
 | [debug.md](debug.md) | screen states, warp, string viewer, save format | verified |

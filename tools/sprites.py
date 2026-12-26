@@ -21,6 +21,8 @@ import fad  # noqa: E402
 T_SPRITES = 5
 PALETTE_ROW0 = 480                       # RAM 0x80010000 is uploaded to VRAM (0, 480), 512 bytes a row
 RECORD = struct.Struct("<6H2h")          # tpage, clut, u, v, w, h, x, y
+# Groups drawn with 256 colours although their records say 16: the game sets the depth itself (seen, not in the data)
+DEEP = {23: {0, 1}, 24: {1, 2, 4}, 68: {2, 3, 4}, 69: {1}, 97: {2, 3}}
 
 
 def load(blobs=None):
@@ -29,8 +31,8 @@ def load(blobs=None):
     return [fad.unpack_entry(e) for e in fad.entries(exe, disc.read_file(fad.FAD_NAME))]
 
 
-def frames(section):
-    """{(group, frame): [(offset of the record in the section, record)]}"""
+def frames(section, deep=()):
+    """{(group, frame): [(offset of the record in the section, record)]}; groups in `deep` get the 256-colour bit."""
     def table(at):  # u32 offsets from the section start, up to a zero or the first thing they point at
         found = []
         while not found or at + 4 * len(found) < min(found):
@@ -45,7 +47,8 @@ def frames(section):
         for f, off in enumerate(table(base)):
             records, at = [], off
             while at + 16 <= len(section) and struct.unpack_from("<H", section, at)[0] != 0xFFFF:
-                records.append((at, RECORD.unpack_from(section, at)))
+                record = RECORD.unpack_from(section, at)
+                records.append((at, (record[0] | 0x80, *record[1:]) if g in deep else record))
                 at += 16
             out[g, f] = records
     return out
@@ -88,11 +91,13 @@ class Vram:
         return self.palette(clut, bpp)[self.indices(x, (tpage >> 4 & 1) * 256 + v, w, h, bpp)]
 
 
-def sheet(entries, last, path, width=1600, zoom=1):
+def sheet(entries, last, path, width=1600, zoom=1, deep=(), only=None):
     vram = Vram(entries)
     tiles = []
     section = next(d for t, d in last if t == T_SPRITES)
-    for (g, f), records in frames(section).items():
+    for (g, f), records in frames(section, deep).items():
+        if only and g not in only:
+            continue
         records = [r for _, r in records if r[4] and r[5] and r[4] <= 256 and r[5] <= 256 and r[0] >> 7 & 3 < 2]
         if not records:
             continue
@@ -150,6 +155,7 @@ def main():
     ap.add_argument("command", choices=["list", "sheet", "atlas", "image"])
     ap.add_argument("--page", type=lambda s: int(s, 0), help="atlas: texture page, x / 64 + 16 for the lower half")
     ap.add_argument("entries", nargs="+", type=int)
+    ap.add_argument("--groups", help="sheet: only these groups, e.g. 2,3")
     ap.add_argument("--out")
     ap.add_argument("--rect")
     ap.add_argument("--bpp", type=int, default=4)
@@ -165,7 +171,8 @@ def main():
             for at, (tpage, clut, *rest) in records:
                 print(f"{g}.{f}\t{at:#x}\ttpage {tpage:#x} clut {clut:#x} uvwh {rest[:4]} at {rest[4:]}")
     elif args.command == "sheet":
-        sheet(loaded, loaded[-1], args.out, args.width, args.zoom)
+        only = {int(g) for g in args.groups.split(",")} if args.groups else None
+        sheet(loaded, loaded[-1], args.out, args.width, args.zoom, DEEP.get(args.entries[-1], ()), only)
     elif args.command == "atlas":
         atlas(loaded, loaded[-1], args.page, args.out, args.zoom)
     else:

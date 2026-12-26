@@ -5,7 +5,8 @@
     python -X utf8 build.py --out DIR    build into DIR instead
 
 The disc is unpacked with dumpsxiso, DATA.FAD is split into sections, the font and text sections are replaced
-(tools/entext.py; an untranslated string becomes a marker line), the archive is repacked (tools/fad.py, which rewrites
+(tools/entext.py; an untranslated string becomes a marker line), the pictures with Japanese lettering are redrawn
+(tools/gfx.py), the archive is repacked (tools/fad.py, which rewrites
 the index in the EXE), src/text.asm is assembled over the EXE and mkpsxiso writes the image. Without the edits the
 output equals the dump (tests/test_identity.py).
 """
@@ -22,6 +23,7 @@ import check_rom  # noqa: E402
 import entext  # noqa: E402
 import fad  # noqa: E402
 import gametext  # noqa: E402
+import gfx  # noqa: E402
 
 NAME = "kitarou_en"
 
@@ -94,6 +96,8 @@ def build(out, edits=True, markers=False):
     entries = [fad.unpack_entry(e) for e in fad.entries(exe, read(fad_path))]
     if edits:
         entries = insert_text(entries, markers)
+        if not markers:  # the marker tour compares text dots; a wide boss name would cover some in the string viewer
+            entries = gfx.apply(entries)
         exe = entext.patch_exe(exe, gametext.load(), markers)
     exe, archive = fad.pack(exe, [fad.pack_entry(e) for e in entries])
     write(exe_path, exe)

@@ -2,26 +2,31 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. No English in `script/` yet: the build shows every string as its id.
-- **Done:** 0 Setup. 1 Recon (`docs/re/`, `tests/test_recon.py`). 2 Debug tool: `tools/debug/check.py` passes (37 scenes
-  from a cold boot, 3 edited memory cards load, 567 strings of 23 text sections shown in the dialogue box; section 030
-  is a byte copy of 031); notes in `docs/re/debug.md`. 3 Identity build: `tests/test_identity.py` (the built disc has the
-  dump's SHA-1; boot smoke ok). 4 Extract: `script/*.json`, 582 strings (24 sections + 2 EXE), `tests/test_extract.py`.
-  5 Engine and marker build: Ark Pixel 12 px, proportional (`src/text.asm`, `tools/entext.py`); `tools/debug/marker.py`
-  passes (567 strings and 9 box shots equal the font dot for dot, the forced warning's bars are there, `boxes.py`
-  0 problems, the voice file is found after the archive changed size).
-- **Next (phase 6):** `tools/batches.py` from the skill's assets and the briefs (translator, reviewer, story, graphics)
-  adapted to `script/*.json`; finish `glossary.md` (places, bosses, terms); translate, review, story pass; redraw the
-  graphics rows of `docs/re/graphics.md` in parallel. Give translators the budgets of `docs/re/text.md` (dialogue 3 x 230 px,
-  about 38 letters a line) and the tags `[n]`, `[c]`, `[x=NN]`; stage names use `[c]`, yes/no messages end in
-  `entext.choice_line()`. `tools/entext.py check` is the fit gate.
-- **For phase 6:** speakers are not in the script files. Stages with a cutscene table keep `{name id, text id, ...}`
-  records in the EXE (reader 0x80094E7C), others set both ids in code (calls of 0x800B6230, slot 1 = name).
-- **For phase 6:** entry 67 already fills its 258 sectors: if its English text section grows past the last sector's
-  padding, the build stops with an error.
+- **Phase:** 7. Insert, fit, check: not started, though the build already inserts all text and all redrawn graphics.
+- **Done:** 0 Setup. 1 Recon (`docs/re/`). 2 Debug tool (`tools/debug/check.py`, 37 scenes; `docs/re/debug.md`).
+  3 Identity build. 4 Extract (`script/*.json`, 582 strings). 5 Engine and marker build (`tools/debug/marker.py`; the
+  marker build keeps the original pictures). 6 Translate: `tools/phase6.py` passes (script lint, text fit, story pass of
+  11 chapters by codex, all 43 survey rows redrawn by `tools/gfx.py`). codex also reviewed the redraws: no Critical, all
+  Important fixed; the Minors left are listed below.
+- **Seen in the emulator with this text and these pictures:** title, menu, options, house menu, letter, map (2 of 15 place
+  labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo and Gashadokuro, castle banner,
+  prologue, start and end of the credits, results with one stamp.
+- **Next (phase 7):** the one-command check: `batches.py lint`, control codes, `romdiff.py` with the allowed ranges,
+  `docs/polish.md` fully ticked, `gfx.py check`. Set it as the phase's `check` in `docs/status.json`.
+- **For phase 8, not seen in the emulator yet:** the prologue's control help (069_0), helper plaques and status-bar
+  tiles, the seal at boot, the other boss names, place labels, letter senders, encyclopedia pages, credits and stamps.
+  Tutorial at the house: `STATE=28`, `BYTES='800E95F8=3 800E95F9=3 800E93D0=2'`, `THEN='- 900 cross 4 - 200 cross 4 -
+  200 cross 4'`. All map places: bytes 800E95B8-C6 and 800E95F8-9600 = 3.
+- **Any change to `script/`** needs `python -X utf8 tools/story_review.py` again (the story verdicts are tied to the text).
 - **Resume points:** `work/states/<scene>.*` (regen with `check.py`); title menu needs circle, not cross.
-- **Open questions:** sprite rectangles behind the graphics labels.
 - **Not verified:** keyboard input in the PCSX-Redux GUI (unattended run; scripted input passes `--selfcheck`). The save
   title in the console's own memory card screen (only its size is checked). The text engine on real hardware.
-- **Open bugs:** none.
-- **Waiting on the user:** nothing blocking. D9 in `docs/decisions.md` (scenery signs stay Japanese) is a default you can overrule.
+- **Open bugs:** none known. Accepted Minors of the graphics review: faint vertical smudges where the credits' Japanese was
+  removed (100-103, 106, 107, 110, 111, 116, 117) and on the title's moon; plaque names break over lines
+  ("Neko-/Musu-/me", "Konaki/-Jijii"); the dots of "Konaki-Jijii" touch its button's edge.
+- **Waiting on the user (nothing blocks the work):**
+  - Defaults you can overrule, in `docs/decisions.md`: D9 scenery signs stay Japanese, D10 English title, D11 pun place
+    names, D13 short helper tiles.
+  - Staff name readings are the most likely ones, not confirmed by a source. Least certain: Takehiro Hasu (蓮岳大), Takeshi
+    Maeda (前田剛), Taneko (種子), Makoto Saenma (佐縁馬真), Hisatomo Tanaka (田中寿知), Yoshihiko Nakamura (中村圭彦).
+    Confirmed: the eight main voice actors.
