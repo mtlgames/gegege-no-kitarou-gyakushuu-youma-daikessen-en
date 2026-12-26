@@ -1,15 +1,11 @@
 # Reverse-engineering notes
 
-One file per subsystem (text engine, pointers, compression, font, graphics). Mark every finding with how far it is
-proven, so a later session doesn't build on a guess:
-
-- **verified** - and how: a decoded known string, a corrupt-and-boot test, a breakpoint hit on the drawing path, a
-  passing roundtrip test. Name the test or savestate.
-- **guess** - and why it seems likely (byte pattern, another game, an earlier patch's notes). Promote it to verified
-  before code depends on it.
-
-Addresses are for the dump in `rom.sha1` unless a note says otherwise.
+Mark every finding **verified** (and how) or **guess** (and why). Promote a guess before code depends on it.
+Addresses are for the dump in `rom.sha1`. EXE file offset = RAM address - 0x8001F800. `tests/test_recon.py` proves the
+format claims on every check.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [archive.md](archive.md) | disc files, `DATA.FAD` index, section types, RAM map | verified, a few types unnamed |
+| [text.md](text.md) | encoding, string tables, font, draw code, EXE strings, budgets | verified; free space is candidates |
+| [graphics.md](graphics.md) | every image with Japanese drawn in it | static sweep complete, in-game use partly toured |
