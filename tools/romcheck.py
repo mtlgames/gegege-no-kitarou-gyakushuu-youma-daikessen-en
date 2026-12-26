@@ -14,6 +14,7 @@ archive:  the same entries and sections, packed with nothing in between. Byte fo
           font, image pixels, the sprite table writes of docs/gfx_records.tsv and the boss name records (gfx.BOSSES)
 pictures: docs/gfx_rects.tsv names every sprite frame that carries Japanese. Any other frame renders and reads as
           before; a listed frame changes, only inside its rectangles; no image pixel changes outside a listed cell
+redraws:  every section but text and font equals a fresh tools/gfx.py redraw of the dump
 """
 import argparse
 import contextlib
@@ -420,6 +421,19 @@ def check_pictures(old, new):
     return errors
 
 
+def check_redraws(old, new):
+    """Every section but text and font is what tools/gfx.py makes of the clean dump: a picture or record the build
+    lost or damaged shows even inside a listed rectangle or a frame shared by many pictures."""
+    want = gfx.apply([list(e) for e in old])
+    errors = []
+    for i, (a, b) in enumerate(zip(want, new)):
+        for j, ((typ, x), (_, y)) in enumerate(zip(a, b)):
+            if typ not in (fad.T_TEXT, fad.T_FONT) and x != y:
+                kind = "image" if typ == fad.T_IMAGE else "section"
+                errors.append(f"{kind} {i:03}_{j}: not the redraw of the original")
+    return errors
+
+
 def archive_of(exe, data):
     return [fad.unpack_entry(e) for e in fad.entries(exe, data)]
 
@@ -440,7 +454,8 @@ def built():
 def check(b):
     """Every problem found in a build."""
     return check_disc(b.image) + check_text(b.new) + check_exe(b.old_exe, b.new_exe, b.new) + \
-        check_container(b.new_exe, b.new_data, b.new) + check_archive(b.old, b.new) + check_pictures(b.old, b.new)
+        check_container(b.new_exe, b.new_data, b.new) + check_archive(b.old, b.new) + check_pictures(b.old, b.new) + \
+        check_redraws(b.old, b.new)
 
 
 def scan(b):

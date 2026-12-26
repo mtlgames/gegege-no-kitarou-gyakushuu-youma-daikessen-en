@@ -12,7 +12,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (new cell at u56 v216 of page 0xD, seen in the fight). The phase 7 review's 4 Important and 2 Minor findings are
   fixed: built text walked string by string, sprite tables and EXE writes checked byte for byte
   (`docs/gfx_records.tsv`), lint and fit in the hook's check, box gate and Japanese scan in phase 7, `romdiff.py`
-  vendored. Not yet re-reviewed.
+  vendored. The second review's one Important finding is fixed: the disc check compares every section but text and font
+  with a fresh redraw of the dump (a lost credit picture or an empty boss name now fails). Not yet re-reviewed.
 - **Seen in the emulator with this text and these pictures:** title, menu, options, house menu, letter, map (2 of 15 place
   labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo, Gashadokuro and Vampire Dracula, castle banner,
   prologue, start and end of the credits, results with one stamp.

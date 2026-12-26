@@ -63,6 +63,32 @@ class Rom(unittest.TestCase):
         for seen in ("image 000_1", "image 024_0", "image 078_0"):
             self.assertIn(seen, errors)
 
+    def test_a_lost_credit_picture_is_seen(self):
+        # one of the credits that share a frame: the others still change it, so the rectangle check passes
+        new = [list(e) for e in self.build.new]
+        new[98][0] = self.build.old[98][0]
+        self.assertEqual(romcheck.check_redraws(self.build.old, new), ["image 098_0: not the redraw of the original"])
+
+    def test_an_empty_boss_name_is_seen(self):
+        # the Vampire Dracula cell of page 0xD (u 56, v 216, 106 x 19, 4 bits a pixel) cleared, its record kept
+        left = (gfx.HUD & 15) * 64
+        new = [list(e) for e in self.build.new]
+        for j, (typ, data) in enumerate(new[0]):
+            if typ != fad.T_IMAGE:
+                continue
+            x, y, w, h = struct.unpack_from("<4H", data)
+            if x <= left < x + w and y <= 216 < y + h:
+                for v in range(216, 235):
+                    at = 8 + 2 * ((v - y) * w + left - x) + 56 // 2
+                    data = put(data, at, bytes(106 // 2))
+                self.assertNotEqual(data, new[0][j][1])
+                new[0][j] = typ, data
+                break
+        else:
+            self.fail("no image section holds page 0xD")
+        errors = romcheck.check_redraws(self.build.old, new)
+        self.assertEqual(errors, [f"image 000_{j}: not the redraw of the original"])
+
     def check_exe(self, exe):
         return "\n".join(romcheck.check_exe(self.build.old_exe, exe, self.build.new))
 
