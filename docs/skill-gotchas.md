@@ -18,3 +18,6 @@ One line each: the reference file it belongs in, then the fact.
 - `emulator-qa.md` §Debug tool: a poked index past its table hung the game and the emulator run waited 5 minutes for its timeout; look the range up in the disassembly before sweeping values.
 - `graphics.md` §Survey: draw every menu label with the cursor on it; flames at the ends of a board covered the first letter of the longer English names, and no unselected shot shows that.
 - `emulator-qa.md` §Hooks: swapping the frame number in the sprite objects shows every label of a group (15 map places, stamps, control help) in one short run instead of playing to each.
+- `translation.md`: script files with no speaker field let wrong-voice lines pass the translator, reviewer and story pass; the game draws the name next to each line, so pair the name and line DRAW calls (or read the dialogue records) and review the script with speakers.
+- `graphics.md` §Survey: hand-lettered sound words inside an illustration (and marks that look like decoration) were missed by the sweep; zoom every full-screen picture, endings included.
+- `emulator-qa.md` §Debug tool: PCSX-Redux `L.dump_ram` / `L.write_file` paths are relative to `--out`; a repo-relative path fails with no error.
