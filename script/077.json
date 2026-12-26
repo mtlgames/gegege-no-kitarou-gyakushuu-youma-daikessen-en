@@ -2,342 +2,342 @@
  {
   "id": "077.00",
   "jp": "仲間を紹介してやろう",
-  "en": ""
+  "en": "Let me introduce our friends."
  },
  {
   "id": "077.01",
   "jp": "おーい！",
-  "en": ""
+  "en": "Heeey!"
  },
  {
   "id": "077.02",
   "jp": "【ようきけいさんそうち】",
-  "en": ""
+  "en": "[Yokai Aura Meter]"
  },
  {
   "id": "077.03",
   "jp": "悪い妖怪が近づくと[n]そいつの妖気を感じて[n]髪の毛がピンと立つんじゃ",
-  "en": ""
+  "en": "When a wicked yokai comes near,[n]Kitaro's hair senses its yokai[n]aura and stands straight up!"
  },
  {
   "id": "077.04",
   "jp": "【めだまのおやじのベッド】",
-  "en": ""
+  "en": "[Medama-Oyaji's Bed]"
  },
  {
   "id": "077.05",
   "jp": "鬼太郎の左目には[n]わしのベッドがあるぞ",
-  "en": ""
+  "en": "Inside Kitaro's left eye socket,[n]there's a bed just for me!"
  },
  {
   "id": "077.06",
   "jp": "【はい】",
-  "en": ""
+  "en": "[Lungs]"
  },
  {
   "id": "077.07",
   "jp": "鬼太郎は水の中でも呼吸できる[n]強靭な肺を持っておるぞ",
-  "en": ""
+  "en": "Kitaro has mighty lungs. He[n]can even breathe underwater!"
  },
  {
   "id": "077.08",
   "jp": "【はつでんぶくろ】",
-  "en": ""
+  "en": "[Generator Sac]"
  },
  {
   "id": "077.09",
   "jp": "体の中で強力な電気を作る事が[n]できるのじゃ",
-  "en": ""
+  "en": "It generates a powerful electric[n]charge right inside his body!"
  },
  {
   "id": "077.10",
   "jp": "【かなしばりそうち】",
-  "en": ""
+  "en": "[Paralysis Device]"
  },
  {
   "id": "077.11",
   "jp": "ふれると相手を動けなくするんじゃ",
-  "en": ""
+  "en": "One touch, and his opponent[n]can't move a muscle."
  },
  {
   "id": "077.12",
   "jp": "【ようかいへび】",
-  "en": ""
+  "en": "[Yokai Snake]"
  },
  {
   "id": "077.13",
   "jp": "鬼太郎は胃の中にへびをかって[n]おるんじゃ[n]ピンチの時は飛び出すんじゃわい",
-  "en": ""
+  "en": "Kitaro keeps a snake in his stomach.[n]When he's in a pinch, out it jumps!"
  },
  {
   "id": "077.14",
   "jp": "【エネルギーぶくろ】",
-  "en": ""
+  "en": "[Energy Sac]"
  },
  {
   "id": "077.15",
   "jp": "ここに鬼太郎のパワーが[n]たまっているぞ[n]１ヶ月も使えるほどのパワーがある",
-  "en": ""
+  "en": "This is where Kitaro's power is[n]stored. There's enough in there[n]to last him a whole month!"
  },
  {
   "id": "077.16",
   "jp": "【のうみそ】",
-  "en": ""
+  "en": "[Brain]"
  },
  {
   "id": "077.17",
   "jp": "人間にはその仕組みが分からない[n]ナゾだらけの脳みそなんじゃ[n]なぜこうなったかは、わしも分からん",
-  "en": ""
+  "en": "No human can figure out how[n]my brain works. How it got this[n]way, even I couldn't tell you!"
  },
  {
   "id": "077.18",
   "jp": "【じごくテレビ】",
-  "en": ""
+  "en": "[Hell TV]"
  },
  {
   "id": "077.19",
   "jp": "これは、とおくでおこっている事を[n]その場でのぞけるテレビなんじゃ",
-  "en": ""
+  "en": "With this TV, I can peek at[n]things happening far away[n]without leaving my seat."
  },
  {
   "id": "077.20",
   "jp": "【コンピュータ】",
-  "en": ""
+  "en": "[Computer]"
  },
  {
   "id": "077.21",
   "jp": "虫や花、あの世の者とも話ができる[n]ナゾの超小型メカじゃ[n]いい声じゃろ？",
-  "en": ""
+  "en": "A mysterious micro-machine for[n]talking to bugs, flowers and folk of[n]the other world. Lovely voice, eh?"
  },
  {
   "id": "077.22",
   "jp": "【ハートがたしんぞう】",
-  "en": ""
+  "en": "[Heart-Shaped Heart]"
  },
  {
   "id": "077.23",
   "jp": "形はかわいいが、なかなか丈夫に[n]できている心臓なんじゃよ",
-  "en": ""
+  "en": "It may look cute, but this[n]heart of mine is built to last."
  },
  {
   "id": "077.24",
   "jp": "【め】",
-  "en": ""
+  "en": "[Eye]"
  },
  {
   "id": "077.25",
   "jp": "３重レンズのおかげで[n]暗い場所でもはっきり見えるぞ",
-  "en": ""
+  "en": "Thanks to its triple lens, I can[n]see clearly even in dark places."
  },
  {
   "id": "077.26",
   "jp": "【みみでんわ】",
-  "en": ""
+  "en": "[Ear Telephone]"
  },
  {
   "id": "077.27",
   "jp": "テレパシーの様に[n]とおくにいる相手とも[n]話せるんじゃ",
-  "en": ""
+  "en": "Rather like telepathy, it lets me[n]talk to someone far, far away."
  },
  {
   "id": "077.28",
   "jp": "【て】",
-  "en": ""
+  "en": "[Hand]"
  },
  {
   "id": "077.29",
   "jp": "何にでもピターッとはりつける[n]便利な手じゃ",
-  "en": ""
+  "en": "A handy hand that sticks[n]tight to anything at all."
  },
  {
   "id": "077.30",
   "jp": "【つめ】",
-  "en": ""
+  "en": "[Claws]"
  },
  {
   "id": "077.31",
   "jp": "動物の様にするどい爪があるぞ[n]いつもは、危ないから[n]引っ込めているんじゃよ",
-  "en": ""
+  "en": "I've sharp claws, just like an[n]animal. They're dangerous, so I[n]usually keep them tucked away."
  },
  {
   "id": "077.32",
   "jp": "【ゆめみるきのう】",
-  "en": ""
+  "en": "[Dreaming Function]"
  },
  {
   "id": "077.33",
   "jp": "ねずみ男の都合のいい事だけを[n]考えられる、何とも自分勝手な[n]代物じゃわい",
-  "en": ""
+  "en": "It lets Nezumi-Otoko think only of what[n]suits him. What a selfish contraption!"
  },
  {
   "id": "077.34",
   "jp": "【こうきしんきのう】",
-  "en": ""
+  "en": "[Curiosity Function]"
  },
  {
   "id": "077.35",
   "jp": "こいつが発達しているので[n]どんな事にも好奇心が強いんじゃ",
-  "en": ""
+  "en": "This part is so well developed that he's[n]curious about absolutely everything!"
  },
  {
   "id": "077.36",
   "jp": "【こうしゅうぶくろ】",
-  "en": ""
+  "en": "[Bad Breath Sac]"
  },
  {
   "id": "077.37",
   "jp": "くさい息をためておけるのじゃ[n]そのくささは、気絶するほどじゃ[n]全くかなわんわい",
-  "en": ""
+  "en": "It stores up his foul breath, and[n]the stench is enough to knock you[n]out cold. It's simply unbearable!"
  },
  {
   "id": "077.38",
   "jp": "【した】",
-  "en": ""
+  "en": "[Tongue]"
  },
  {
   "id": "077.39",
   "jp": "うそを平気でつける達者な舌で[n]いつも騒動をおこしてしまうんじゃよ",
-  "en": ""
+  "en": "He can lie without batting an[n]eye. That slick tongue of his[n]is always stirring up trouble!"
  },
  {
   "id": "077.40",
   "jp": "【は】",
-  "en": ""
+  "en": "[Teeth]"
  },
  {
   "id": "077.41",
   "jp": "食べ物ならば[n]何でもかみくだこうとする[n]すごい歯じゃ",
-  "en": ""
+  "en": "What a set of teeth! If it's food,[n]they'll try to crunch right through it."
  },
  {
   "id": "077.42",
   "jp": "【しんぞう】",
-  "en": ""
+  "en": "[Heart]"
  },
  {
   "id": "077.43",
   "jp": "人間の５倍の大きさの心臓じゃ[n]こやつが失敗にもこりないパワーの[n]源なんじゃ",
-  "en": ""
+  "en": "A heart five times the size of[n]a human's. It's why he never[n]learns, however often he fails."
  },
  {
   "id": "077.44",
   "jp": "【い】",
-  "en": ""
+  "en": "[Stomach]"
  },
  {
   "id": "077.45",
   "jp": "くさったものでも消化してしまう[n]丈夫な胃なんじゃ",
-  "en": ""
+  "en": "A tough stomach that can[n]digest even rotten food."
  },
  {
   "id": "077.46",
   "jp": "【ひふびょう】",
-  "en": ""
+  "en": "[Skin Disease]"
  },
  {
   "id": "077.47",
   "jp": "世界でただ一人という[n]めずらしい病気を持っておるんじゃ",
-  "en": ""
+  "en": "He has a rare disease. They say he's[n]the only one in the whole world with it!"
  },
  {
   "id": "077.48",
   "jp": "【すなまききかんじゅう】",
-  "en": ""
+  "en": "[Sand Machine Gun]"
  },
  {
   "id": "077.49",
   "jp": "砂かけは、髪の毛が筒になっていて[n]そこから出す砂で相手の目を[n]くらませるんじゃ",
-  "en": ""
+  "en": "Sunakake's hairs are hollow[n]tubes. She blinds her enemies with[n]the sand that shoots out of them."
  },
  {
   "id": "077.50",
   "jp": "【すなかん】",
-  "en": ""
+  "en": "[Sand Vessels]"
  },
  {
   "id": "077.51",
   "jp": "人間でいうところの血管じゃな[n]血液の代わりに砂が入っておる",
-  "en": ""
+  "en": "Blood vessels, you'd call them in a[n]human. Only hers carry sand instead!"
  },
  {
   "id": "077.52",
   "jp": "【ちょう】",
-  "en": ""
+  "en": "[Intestines]"
  },
  {
   "id": "077.53",
   "jp": "砂かけは、食べた物を砂に変えて[n]それをエネルギーにしているんじゃよ",
-  "en": ""
+  "en": "Sunakake turns the food she[n]eats into sand, and that sand[n]is what gives her energy."
  },
  {
   "id": "077.54",
   "jp": "【すなまきかん】",
-  "en": ""
+  "en": "[Sand Sprayers]"
  },
  {
   "id": "077.55",
   "jp": "爪の間にある管から砂を噴き出して[n]悪い妖怪と戦うんじゃ",
-  "en": ""
+  "en": "She fights wicked yokai by spraying[n]sand from tubes under her nails."
  },
  {
   "id": "077.56",
   "jp": "【てつのあたま】",
-  "en": ""
+  "en": "[Iron Head]"
  },
  {
   "id": "077.57",
   "jp": "鉄砲の弾をはじき返し[n]コンクリートさえくだいてしまう[n]かたーい頭じゃ",
-  "en": ""
+  "en": "What a haaard head! Bullets bounce right[n]off it, and it can even smash concrete!"
  },
  {
   "id": "077.58",
   "jp": "【しんくうのう】",
-  "en": ""
+  "en": "[Vacuum Brain]"
  },
  {
   "id": "077.59",
   "jp": "子泣きをおこらせると[n]こいつが反発して[n]大地震を引きおこすといわれておるぞ",
-  "en": ""
+  "en": "They say that if you make[n]Konaki angry, this thing reacts[n]and sets off a huge earthquake."
  },
  {
   "id": "077.60",
   "jp": "【じゅうりょうへんかえき】",
-  "en": ""
+  "en": "[Weight-Changing Fluid]"
  },
  {
   "id": "077.61",
   "jp": "体重をふやす液体が入っておる[n]これで自由に体を重くしたり[n]できるんじゃよ",
-  "en": ""
+  "en": "He has a fluid inside that adds[n]to his weight, so he can make[n]himself as heavy as he likes."
  },
  {
   "id": "077.62",
   "jp": "【みの】",
-  "en": ""
+  "en": "[Straw Cape]"
  },
  {
   "id": "077.63",
   "jp": "体を守るために着ているんじゃ[n]雨風をはじき飛ばす力があるぞ",
-  "en": ""
+  "en": "He wears it to protect his body. It keeps[n]out even the fiercest wind and rain!"
  },
  {
   "id": "077.64",
   "jp": "【ひふ】",
-  "en": ""
+  "en": "[Skin]"
  },
  {
   "id": "077.65",
   "jp": "長生きしているせいか[n]どこもかしこも石の様に[n]かたいんじゃ",
-  "en": ""
+  "en": "Perhaps because he's lived so long,[n]he's as hard as stone all over."
  },
  {
   "id": "077.66",
   "jp": "【ねこめ】",
-  "en": ""
+  "en": "[Cat Eyes]"
  },
  {
   "id": "077.67",
   "jp": "暗闇の中でも、よーく見えるんじゃ[n]夜になると猫の様にひかるぞ",
-  "en": ""
+  "en": "They see perfectly well in the pitch dark.[n]At night, they shine just like a cat's."
  },
  {
   "id": "077.68",
@@ -348,27 +348,27 @@
  {
   "id": "077.69",
   "jp": "ねずみ男の様に何でも、[n]とまではいかんが‥‥",
-  "en": ""
+  "en": "She can't stomach just anything[n]the way Nezumi-Otoko can, but..."
  },
  {
   "id": "077.70",
   "jp": "【へんしんきのう】",
-  "en": ""
+  "en": "[Transformation Function]"
  },
  {
   "id": "077.71",
   "jp": "猫娘は、猫が好むニオイをかぐと[n]変身してしまうんじゃ[n]そうなったら手がつけられんぞい",
-  "en": ""
+  "en": "One whiff of something cats love,[n]and Neko-Musume transforms. Then[n]there's no stopping her, mind you!"
  },
  {
   "id": "077.72",
   "jp": "【こつしつせんたん】",
-  "en": ""
+  "en": "[Bony Tip]"
  },
  {
   "id": "077.73",
   "jp": "一見やわらかそうなんじゃが[n]本当は刃物よりも[n]するどいんじゃよ",
-  "en": ""
+  "en": "At a glance it looks soft, but it's[n]really sharper than any blade."
  },
  {
   "id": "077.74",
@@ -379,37 +379,37 @@
  {
   "id": "077.75",
   "jp": "トンボにも似た目じゃな[n]小さいが、おどろくほど[n]視力がいいぞ",
-  "en": ""
+  "en": "His eyes look a bit like a[n]dragonfly's. Tiny as they are, you'd[n]be amazed how well he can see!"
  },
  {
   "id": "077.76",
   "jp": "【くうきちょうせいきのう】",
-  "en": ""
+  "en": "[Air Control Function]"
  },
  {
   "id": "077.77",
   "jp": "一反木綿は、飛んでいる時に[n]ここでスピードを調整するんじゃ",
-  "en": ""
+  "en": "When Ittan-Momen is flying, this[n]is where he adjusts his speed."
  },
  {
   "id": "077.78",
   "jp": "【せんいまく】",
-  "en": ""
+  "en": "[Fiber Membrane]"
  },
  {
   "id": "077.79",
   "jp": "よーく見ると、全身が小さな細胞で[n]できておるぞ",
-  "en": ""
+  "en": "Look closely, and you'll see his[n]whole body is made of tiny cells."
  },
  {
   "id": "077.80",
   "jp": "【からだ】",
-  "en": ""
+  "en": "[Body]"
  },
  {
   "id": "077.81",
   "jp": "たった０．５ミリのうすさなんじゃが[n]意外と丈夫で、切られても[n]トカゲのしっぽみたく生えてくる",
-  "en": ""
+  "en": "He's only half a millimeter thick,[n]but surprisingly tough. Cut him, and[n]he grows back like a lizard's tail."
  },
  {
   "id": "077.82",
@@ -420,57 +420,57 @@
  {
   "id": "077.83",
   "jp": "霧の立ちこめる夜でも[n]視界は良好なんじゃ",
-  "en": ""
+  "en": "He can see perfectly well[n]even on a night thick with fog."
  },
  {
   "id": "077.84",
   "jp": "【きりはっせいそうち】",
-  "en": ""
+  "en": "[Fog Generator]"
  },
  {
   "id": "077.85",
   "jp": "ピンチになると、霧を出して[n]姿をくらますんじゃ",
-  "en": ""
+  "en": "In a pinch, he lets out fog to hide himself."
  },
  {
   "id": "077.86",
   "jp": "【ちょすいぶくろ】",
-  "en": ""
+  "en": "[Water Sac]"
  },
  {
   "id": "077.87",
   "jp": "ぬりかべの食べた霧が水になって、[n]それがたまっているんじゃよ",
-  "en": ""
+  "en": "The fog Nurikabe eats turns[n]into water and collects in here."
  },
  {
   "id": "077.88",
   "jp": "【こっかく】",
-  "en": ""
+  "en": "[Skeleton]"
  },
  {
   "id": "077.89",
   "jp": "ぬりかべの大きな体にあった[n]頑丈な骨じゃ[n]これでささえているんじゃ",
-  "en": ""
+  "en": "It takes some sturdy bones to hold[n]up that great big body of Nurikabe's!"
  },
  {
   "id": "077.90",
   "jp": "【じょうきだめ】",
-  "en": ""
+  "en": "[Steam Tank]"
  },
  {
   "id": "077.91",
   "jp": "圧縮した蒸気をためてあるぞ",
-  "en": ""
+  "en": "This is where he stores[n]compressed steam."
  },
  {
   "id": "077.92",
   "jp": "【じょうきふんしゅつぐち】",
-  "en": ""
+  "en": "[Steam Vents]"
  },
  {
   "id": "077.93",
   "jp": "足のうらから蒸気を噴出して[n]ジャンプするんじゃぞ",
-  "en": ""
+  "en": "He jumps by blasting steam[n]from the soles of his feet!"
  },
  {
   "id": "077.94",
@@ -481,6 +481,6 @@
  {
   "id": "077.95",
   "jp": "魚の太い骨でも[n]すぐに消化してしまうぞ",
-  "en": ""
+  "en": "She can digest even thick[n]fish bones in no time!"
  }
 ]

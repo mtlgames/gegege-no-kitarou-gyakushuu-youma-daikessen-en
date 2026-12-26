@@ -3,12 +3,12 @@
   "id": "exe.8002334c",
   "max": 60,
   "jp": "強制終了しました。[n]本体が改造されている[n]おそれがあります。",
-  "en": ""
+  "en": "The game was[n]stopped. This[n]console may have[n]been modified."
  },
  {
   "id": "exe.800e4b04",
   "max": 64,
   "jp": "ゲゲゲの鬼太郎　逆襲！妖魔大血戦",
-  "en": ""
+  "en": "GeGeGe no Kitaro: Counterattack!"
  }
 ]

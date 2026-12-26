@@ -43,7 +43,10 @@ class Entext(unittest.TestCase):
         self.assertTrue(entext.problems("W" * 60, "dialogue"))
         self.assertTrue(entext.problems("a[n]b[n]c[n]d", "dialogue"))
         self.assertTrue(entext.problems("鬼", "dialogue"))
-        prompt = {"jp": "データをセーブしますか？[n][n][n]　はい　いいえ"}
+        prompt = {"id": "068.55", "jp": "データをセーブしますか？[n][n][n]　はい　いいえ"}
+        button = {"id": entext.BUTTON_HELP, "jp": ""}
+        self.assertTrue(entext.problems("a[n]b[n]c", "dialogue", button))
+        self.assertFalse(entext.problems("{0}a[n]b[n]{0}c".format(entext.ICON), "dialogue", button))
         self.assertTrue(entext.problems("Save?[n][n][n]Yes No", "message", prompt))
         self.assertFalse(entext.problems("Save?[n][n][n]" + entext.choice_line(), "message", prompt))
         self.assertTrue(entext.problems("X" * 18, "warning"))

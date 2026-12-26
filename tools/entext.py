@@ -3,6 +3,7 @@
     python -X utf8 tools/entext.py check           every English string fits its box and section
     python -X utf8 tools/entext.py export OUT.tsv  "id, group, jp, en" for boxes.py (marker lines where untranslated)
     python -X utf8 tools/entext.py widths OUT.tsv  "char, px"
+    python -X utf8 tools/entext.py wrap IN.tsv OUT.tsv   break the over-wide lines of "id, English" rows (for `batches.py fix`)
 
 Tags in "en": [n] new line, [c] at the start of a line centres it on the box's centre, [x=NN] moves to NN px from the
 box's left edge (choices). exe.json strings are drawn by the BIOS font: plain text, turned into full-width letters.
@@ -33,12 +34,14 @@ GROUPS = {
     "message": (240, 4, 120),    # memory card messages, box at x 40
     "caption": (180, 1, 90),     # "time passes" on a black screen, box at x 70
 }
-CAPTIONS = {"087.00", "087.10"}
+CAPTIONS = {"087.00", "087.10", "087.51"}  # one per ending route, all drawn by 0x8002BED0
 NAMES = {
     "鬼太郎", "目玉の親父", "モウリョウ", "砂かけ婆", "一反木綿", "子泣き爺", "ぬりかべ", "猫娘", "ねずみ男", "カミナリ",
     "白山坊", "雪ん子", "雪男", "雪女", "輪入道", "夜行さん", "大ムカデ", "たんたん坊", "かまいたち", "二口女", "ラグレシア",
     "ドラキュラ", "バックベアード", "バック[n]ベアード", "山田", "村人", "？？？", "アナウンサー",
 }
+BUTTON_HELP = "068.89"  # the game lays its triangle button over the first 12 px of lines 1 and 3
+ICON = "[x=14]"         # so those two lines start here
 MESSAGES = range(55, 80)  # section 068
 # EXE strings: id -> (address, bytes with terminator, letters per line, lines). The warning moves to the start of its
 # unused English twin (that one is for another console region) and takes the room of both.
@@ -173,7 +176,7 @@ def group_of(entry):
         return "name"
     if entry["id"] in CAPTIONS:
         return "caption"
-    if jp.startswith("　"):
+    if jp.startswith("　") and entry["id"] != BUTTON_HELP:
         return "title"
     if section == "068" and int(index) in MESSAGES:
         return "message"
@@ -193,6 +196,8 @@ def problems(text, group, entry=None):
         return [f"a yes/no message needs {choice_line()} as its 4th line, where the highlight boxes are"]
     px, count, _ = GROUPS[group]
     lines = text.split("[n]")
+    if entry and entry["id"] == BUTTON_HELP and [i for i, line in enumerate(lines) if line.startswith(ICON)] != [0, 2]:
+        return [f"lines 1 and 3 must start with {ICON}: the game draws the button there"]
     out = [f"{len(lines)} lines, the {group} box has {count}"] if len(lines) > count else []
     for line in lines:
         try:
@@ -217,6 +222,8 @@ def marker(entry, group):
         out.append(text + bar)
     if is_choice(entry):
         out[-1] = choice_line()
+    if entry["id"] == BUTTON_HELP:
+        out = [ICON + entry["id"] + bar, bar, ICON + bar]
     return "[n]".join(out)
 
 
@@ -272,12 +279,52 @@ def sections(files, markers=False):
     return out
 
 
+def wrap(text, group):
+    """Break each over-wide line into as few lines as it needs, as even as possible. Tags and [n] stay where they are."""
+    px = GROUPS[group][0]
+
+    def split(words, count):  # best (widest line, lines) for these words in count lines
+        if count == 1:
+            return width(" ".join(words)), [" ".join(words)]
+        best = None
+        for i in range(1, len(words) - count + 2):
+            rest, tail = split(words[i:], count - 1)
+            got = max(width(" ".join(words[:i])), rest), [" ".join(words[:i])] + tail
+            if best is None or got[0] < best[0]:
+                best = got
+        return best
+
+    out = []
+    for line in text.split("[n]"):
+        words, count = line.split(" "), 1
+        while width(line) > px and count < min(len(words), 6):
+            count += 1
+            got, lines = split(words, count)
+            if got <= px:
+                line = "[n]".join(lines)
+                break
+        out.append(line)
+    return "[n]".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "export", "widths"])
+    ap.add_argument("command", choices=["check", "export", "widths", "wrap"])
     ap.add_argument("out", nargs="?")
+    ap.add_argument("to", nargs="?")
     args = ap.parse_args()
     files = gametext.load()
+    if args.command == "wrap":
+        if not args.to:
+            ap.error("wrap needs IN.tsv OUT.tsv")
+        by_id = {e["id"]: e for entries in files.values() for e in entries}
+        with open(args.out, encoding="utf-8") as f:
+            rows = [line.rstrip("\n").split("\t", 1) for line in f if line.strip()]
+        with open(args.to, "w", encoding="utf-8", newline="\n") as f:
+            for key, text in rows:
+                group = group_of(by_id[key])
+                f.write(f"{key}\t{wrap(text, group) if group in GROUPS else text}\n")
+        return 0
     if args.command == "check":
         by_id = {e["id"]: e for entries in files.values() for e in entries}
         bad = [f"{key}: {p}" for key, (group, text) in texts(files).items() for p in problems(text, group, by_id[key])]
