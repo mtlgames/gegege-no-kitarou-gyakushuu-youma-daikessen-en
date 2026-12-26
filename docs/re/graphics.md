@@ -53,6 +53,7 @@ before/after sheets.
 | 119_0 | 512,256 128x256 | 8 | プロモーション 吉田敦 横島恵美子 | EN: Promotion, Atsushi Yoshida, Emiko Yokoshima |
 | 120_0 | 640,256 128x256 | 8 | スペシャルサンクス コナミ株式会社 北上一三 皆川綾子 株式会社コナミコンピュータエンタテインメントジャパン 杉本則之 | EN: Special Thanks, Konami Corporation, Kazumi Kitaue, Ayako Minagawa, Konami Computer Entertainment Japan, Noriyuki Sugimoto |
 | 121_0 | 512,256 128x256 | 8 | 株式会社アスペクト 及川和行 佐藤幸夫 三草康二郎 中園秀之 | EN: Aspect Corporation, Kazuyuki Oikawa, Yukio Sato, Kojiro Mikusa, Hideyuki Nakazono |
+| 122_0 | 640,256 128x256 | 8 | カラーン コローン (the sound of his wooden sandals, lettered down the grass of the last picture, and the yellow ゲ marks of his theme song on the path; found by a playtester and the visual QA) | EN: Clip clop, Ge |
 
 ## Sprite records (verified: `sprites.py` draws every group like the game; English cells moved this way show right)
 - Section type 5 = u32 offsets of groups; group = u32 offsets of frames; every offset counts from the section start.

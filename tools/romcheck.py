@@ -287,6 +287,9 @@ def rect_list():
             if entry == "hud":
                 hud += boxes
                 continue
+            if names == "image":    # a picture the code draws, with no sprite record: VRAM halfwords of the entry
+                frames[int(entry), "image"] = boxes
+                continue
             for name in names.split():
                 group, _, span = name.partition(".")
                 first, _, last = span.partition("-")
@@ -396,6 +399,12 @@ def check_pictures(old, new):
     errors, hud_mask = check_hud(old, new, hud)
     covered[0] |= hud_mask
     seen = set()
+    for (entry, name), rects in listed.items():
+        if name == "image":
+            seen.add((entry, name))
+            mask = covered.setdefault(entry, np.zeros((512, 1024), bool))
+            for x, y, w, h in rects:
+                mask[y:y + h, x:x + w] = True
     for entry, name, moved, pixels in found:
         key = entry, name
         if key not in listed:

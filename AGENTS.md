@@ -13,7 +13,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - QA tour:  `python -X utf8 tools/tour.py [SCENE ..] [--jp]` (about a minute: every scene and string from cold boots into `work/qa/tour`, text compared dot by dot). Phase 8 in one: `tools/phase8.py`. After any change to the build: tour, then the review commands in `docs/status.md`
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Debug:    `python -X utf8 tools/debug/check.py [--rom CUE]` (all scene states in `work/states/`, edited saves, every string through the dialogue box via `viewall.py`; save editor `tools/debug/save.py`; notes `docs/re/debug.md`)
-- Release:  `python -X utf8 tools/release.py` (arrives with phase 9; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y` (all gates, patch, re-apply, audit, `release/*.zip`; zip README `docs/release/README.md`; never publish without the user)
+- Playtest: `docs/playtester-brief.md`; who says each line `tools/speakers.py`; findings `docs/bugs.md`
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - After a clone: `git config core.hooksPath tools/hooks`, then `python -X utf8 tools/skill.py fetch_emu.py <pcsx|psx-bios|mkpsxiso|armips|xdelta3>` for each tool.
 

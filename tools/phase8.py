@@ -33,7 +33,7 @@ SCENES = {
     "077_0": ["ency"], "078_0": ["ency_kitaro"], "079_0": ["ency_medama"], "080_0": ["ency_sunakake"],
     "081_0": ["ency_konaki"], "082_0": ["ency_nurikabe"], "083_0": ["ency_ittan"], "084_0": ["ency_neko"],
     "085_0": ["ency_nezumi"], "097_0": ["credits"], "097_1": ["credits", "results", "results_level"],
-    **{f"{n:03}_0": ["credits"] for n in range(98, 122)},
+    **{f"{n:03}_0": ["credits"] for n in range(98, 122)}, "122_0": ["credits"],
 }
 
 

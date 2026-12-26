@@ -14,6 +14,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path += [os.path.join(ROOT, "tools")]
+# entry: (record table in the EXE, records). Wanyudo and Yagyo-san wait further in than any warp reaches.
+TABLES = {41: (0x800E52E4, 11), 46: (0x800E5194, 13)}
+import disc  # noqa: E402
 import fad  # noqa: E402
 import gametext  # noqa: E402
 import tour  # noqa: E402
@@ -40,7 +43,13 @@ def main(out, dirs):
                 if slot == "0" and name is not None:    # else the one on screen stays
                     for entry in by_sum.get(int(checksum, 16), []):
                         said.setdefault((entry, int(string)), name)
+    exe = disc.read_file(fad.EXE_NAME)
+    for entry, (table, count) in TABLES.items():     # dialogues no run reaches: the EXE's (speaker, line) records
+        for n in range(count):
+            speaker, line = struct.unpack_from("<II", exe, table - fad.EXE_BASE + n * 20)
+            said.setdefault((entry, line), speaker)
     lines = []
+    by_id = {e["id"]: e for rows in script.values() for e in rows.values()}
     for entry in sorted(script):
         rows = sorted(k for k in said if k[0] == entry)
         if rows:
@@ -49,7 +58,9 @@ def main(out, dirs):
             e, who = script[entry].get(i), script[entry].get(said[entry, i])
             if e is None or who is None:
                 continue
-            lines.append(f"[{e['id']}] {who.get('en') or who.get('jp') or '?'}: {e['jp']}\n    {e.get('en', '')}")
+            en = e.get("en") or by_id.get(e.get("same"), {}).get("en", "")     # a repeated string
+            name = who.get("en") or by_id.get(who.get("same"), {}).get("en") or who["jp"]
+            lines.append(f"[{e['id']}] {name}: {e['jp']}\n    {en}")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"{out}: {len(said)} lines with their speaker")

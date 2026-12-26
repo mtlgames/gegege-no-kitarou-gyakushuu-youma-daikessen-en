@@ -69,7 +69,8 @@ class Recon(unittest.TestCase):
         with open(os.path.join(ROOT, "docs", "re", "graphics.md"), encoding="utf-8") as f:
             doc = f.read()
         rows = set(re.findall(r"^\| (\d{3})_\d", doc, re.M))
-        want = [0, 23, 24, 55, 68, 69, *range(77, 86), *range(97, 122)]
+        want = [0, 23, 24, 55, 68, 69, *range(77, 86), *range(97, 122),
+                122]    # the sound words in the last picture: the sweep missed them, a playtester did not
         self.assertEqual(rows, {f"{n:03d}" for n in want})
 
 

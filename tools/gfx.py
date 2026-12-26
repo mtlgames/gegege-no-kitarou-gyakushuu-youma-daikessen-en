@@ -414,8 +414,8 @@ def encyclopedia(archive):
     mask = grow((pic[..., :3].astype(int).sum(2) < 330) & zone, 2) & zone
     clean = fill_smooth(pic, mask)
     maps = [np.zeros(zone.shape, np.float32) for _ in range(2)]
-    for m, part in zip(maps, place(fit("Yokai\nEncyclopedia", BRUSH, 86, 28, 17, spacing=-3), 88, 28)):
-        m[19:107, 252:280] = np.rot90(part, -1)
+    for m, part in zip(maps, place(fit("Yokai\nEncyclopedia", BRUSH, 76, 28, 17, spacing=-3), 76, 28)):
+        m[31:107, 252:280] = np.rot90(part, -1)     # below the letterbox of the body-part pages
     art.put_picture(records, over(clean, maps, (49, 49, 24)))
     # big names; the page of everybody reuses Kitaro's
     name = {f: art.frame(77, 0, f) for f, _ in NAMES}
@@ -487,6 +487,72 @@ def ending(archive):
     credit(art, [r for _, r in art.frame(97, 2, 0)], pair, CREDITS[97])
     art.commit()
     results(archive)
+
+
+def end_picture(archive):
+    """122: the last picture, with the sound of Kitaro's wooden sandals lettered down the grass ("karan koron").
+    The same pixels are shown in grey and in colour (palette rows 481 and 482)."""
+    art = Art(archive, 122)
+    page, clut, x0, y0, w, h = 0x9A, 0x7880, 98, 90, 34, 64        # the lettering's surroundings
+    pic = art.rgba(page, clut, x0, y0, w, h)
+    rows, cols = np.mgrid[0:h, 0:w]
+    path = np.abs(cols - (8.5 + (rows - 11) * 0.34)) <= 11      # the letters run down this line
+    rgb = pic[..., :3].astype(int)
+    letters = path & (rgb.sum(2) > 300) & (rgb.max(2) - rgb.min(2) < 45) & (rows >= 5) & (rows < 60)
+    dirt = rows >= 50       # the path below the grass is grey-brown: only its white strokes are letters
+    letters &= ~dirt | (rgb.sum(2) > 500)
+    mask = grow(letters, 2) & path & (pic[..., 3] > 0)
+    clean = pic.copy()
+    for y, x in zip(*np.nonzero(mask)):     # clone the nearest clean texture along the grass (flat on the path)
+        for dx, dy in ((9, -3), (-9, 3), (12, -4), (-12, 4), (15, 0), (-15, 0), (18, -6)):
+            u, v = x + dx, y + (0 if dirt[y, x] else dy)
+            if 0 <= u < w and 0 <= v < h and not mask[v, u] and pic[v, u, 3]:
+                clean[y, x] = pic[v, u]
+                break
+    fill, ink = lettering("Clip clop", BRUSH, 12, 1.2, spacing=0)
+    turned = [np.asarray(Image.fromarray((m * 255).astype(np.uint8)).rotate(-71, Image.BICUBIC, expand=True),
+                         np.float32) / 255 for m in (fill, ink)]
+    used = np.nonzero(turned[1] > 0.3)
+    turned = [m[used[0].min():used[0].max() + 1, used[1].min():used[1].max() + 1] for m in turned]
+    new = over(clean, place(turned, w, h), (225, 225, 228), (24, 24, 20), cut=0.45)
+    def paint(x, y, old, painted):      # only the pixels the redraw touched get a new palette index
+        changed = (painted != old).any(2)
+        index = art.get(page, x, y, *old.shape[1::-1])
+        index[changed] = quantize(painted, art.palette(clut, 8))[changed]
+        art.put(page, x, y, index)
+
+    paint(x0, y0, pic, new)
+
+    # the yellow "ge" marks of his theme song along the path: each romanised where it stood
+    x0, y0, w, h = 196, 86, 56, 72
+    pic = art.rgba(page, clut, x0, y0, w, h)
+    rgb = pic[..., :3].astype(int)
+    yellow = (rgb[..., 0] > 150) & (rgb[..., 1] > 140) & (rgb[..., 0] - rgb[..., 2] > 35)
+    zone = np.zeros((h, w), bool)
+    marks = [(8, 4, 26, 20), (28, 13, 52, 32), (3, 27, 21, 47), (20, 32, 42, 50), (9, 52, 34, 69)]    # x0 y0 x1 y1
+    for a, b, c, d in marks:
+        zone[b:d, a:c] = True
+    mask = grow(yellow & zone, 2) & zone & (pic[..., 3] > 0)
+    clean = pic.copy()
+    for y, x in zip(*np.nonzero(mask)):
+        for dx, dy in ((-10, -3), (10, 3), (-14, 0), (14, 0), (0, 14), (0, -14), (-18, -5), (18, 5), (-22, 0)):
+            u, v = x + dx, y + dy
+            if 0 <= u < w and 0 <= v < h and not mask[v, u] and pic[v, u, 3]:
+                clean[y, x] = pic[v, u]
+                break
+    fill, ink = lettering("Ge", BRUSH, 13, 1.2)
+    turned = [np.asarray(Image.fromarray((m * 255).astype(np.uint8)).rotate(12, Image.BICUBIC, expand=True),
+                         np.float32) / 255 for m in (fill, ink)]
+    used = np.nonzero(turned[1] > 0.3)
+    th, tw = used[0].max() + 1 - used[0].min(), used[1].max() + 1 - used[1].min()
+    turned = [m[used[0].min():used[0].max() + 1, used[1].min():used[1].max() + 1] for m in turned]
+    maps = [np.zeros((h, w), np.float32) for _ in range(2)]
+    for a, b, c, d in marks:
+        x, y = max(0, min(w - tw, (a + c - tw) // 2)), max(0, min(h - th, (b + d - th) // 2))
+        for m, part in zip(maps, turned):
+            np.maximum(m[y:y + th, x:x + tw], part, out=m[y:y + th, x:x + tw])
+    paint(x0, y0, pic, over(clean, maps, (228, 222, 140), (24, 20, 14), cut=0.45))
+    art.commit()
 
 
 RESULTS = [  # label, cell u, v, w (frame 2.1)
@@ -650,6 +716,7 @@ REDRAWS = [  # name, survey rows covered, function, sprite groups for the sheet
     *((f"parts{e}", (f"{e:03}_0",), body_parts(e), {PARTS[e][0]}) for e in PARTS),
     ("ending", ("097_0", "097_1"), ending, {1, 2}),
     ("credits", tuple(f"{e:03}_0" for e in range(98, 122)), credits, ()),
+    ("end_picture", ("122_0",), end_picture, ()),
 ]
 
 
