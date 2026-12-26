@@ -6,7 +6,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 build.py`        -> build/kitarou_en.cue + .bin (arrives with phase 3; checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (dump hash + tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/smoke.py`  (the build if there is one, else the original; route `tools/routes/boot.txt`)
-- Warp:     `python -X utf8 tools/skill.py emu.py build/kitarou_en.cue --out work/qa/warp --script tools/debug/warp.lua` (arrives with phase 2; never ask the user to play to a scene)
+- Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Debug:    `python -X utf8 tools/debug/check.py [--rom CUE]` (all scene states in `work/states/`, edited saves, every string through the dialogue box via `viewall.py`; save editor `tools/debug/save.py`; notes `docs/re/debug.md`)
 - Release:  `python -X utf8 tools/release.py` (arrives with phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - After a clone: `git config core.hooksPath tools/hooks`, then `python -X utf8 tools/skill.py fetch_emu.py <pcsx|psx-bios|mkpsxiso|armips|xdelta3>` for each tool.
