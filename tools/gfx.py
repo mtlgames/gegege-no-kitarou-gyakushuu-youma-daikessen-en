@@ -118,7 +118,7 @@ BOSSES = [  # record offset, name, cell u, v, w (19 px high unless given)
     (0xA6F0, "Kamaitachi", 0, 118, 72, 19), (0xA710, "Frankenstein", 0, 99, 88, 19),
     (0xA730, "Rafflesia", 132, 156, 64, 19), (0xA750, "Vampire Dracula", 56, 216, 106, 19), (0xA770, "Backbeard", 72, 118, 68, 19)]
 TILES = [("Nuri", 0, 0), ("Ittan", 24, 0), ("Suna", 48, 0), ("Kona", 0, 24), ("Nezu", 24, 24), ("Neko", 48, 24),
-         ("Fire", 8, 208)]
+         ("Tsuru", 8, 208)]    # Tsurube-Bi, in the Underground Cave
 
 
 def hud(archive):
@@ -132,7 +132,8 @@ def hud(archive):
         maps = place(fit(name, BRUSH, w, h, 19, 0.9, narrow=0.6), w, h, align="right")
         art.label(HUD, r[1], u, v, over(blank(w, h), maps, WHITE, (24, 24, 24), cut=0.4))
         art.record(3, at, T_HUD, u=u, v=v, w=w, h=h, x=r[6] + r[4] - w, y=67)
-    pause = place(fit("Break time!", BRUSH, 104, 32, 30, 1.2), 104, 32)
+    # the ring drawn over it curves up at the right: keep the "!" clear of it
+    pause = place(fit("Break time!", BRUSH, 92, 32, 25, 0.7), 104, 32, dx=-5)
     art.label(HUD, 0x7FC0, 72, 40, over(blank(104, 32), pause, WHITE, (24, 24, 24), cut=0.4))
     for text, u, v in TILES:
         tile = art.rgba(HUD, 0x7FC2, u, v, 24, 24)
@@ -153,8 +154,8 @@ def seal(archive):
     inside = pic[13:99, 8:101]
     inside[:] = (255, 255, 255, 255)
     red = tuple(int(c) for c in art.palette(r[1])[1][:3])
-    for text, size, y, h in (("Shigeru Mizuki", 17, 0, 17), ("80th", 30, 17, 23), ("Birthday", 17, 40, 16),
-                             ("Commemorative", 17, 56, 15), ("Work", 17, 70, 15)):
+    for text, size, y, h in (("Celebrating", 18, 0, 19), ("Shigeru Mizuki's", 18, 19, 18), ("80th", 32, 37, 26),
+                             ("Birthday", 20, 63, 21)):
         maps = place(fit(text, BRUSH, 88, h, size, narrow=0.6), 93, h)
         inside[y:y + h] = over(inside[y:y + h], maps, red)
     art.label(r[0], r[1], r[2], r[3], pic)
@@ -397,7 +398,9 @@ PARTS = {  # entry: (group of its labels in entry 77, labels)
 def board_label(art, record, text, margin):
     w, h = record[4:6]
     board = clean_wood(art.rgba(*record[:6]), (margin, 5, w - margin - 5, 19), 1, 330, 2)
-    maps = place(fit(text, BRUSH, w - 2 * margin, 17, 16, narrow=0.68), w, h, dx=-2)
+    # the cursor's flames stand on both ends of the board: they leave 20..86 of a friend's (104 px), 18..106 of a part's
+    space, dx = (66, 1) if w == 104 else (88, -2)
+    maps = place(fit(text, BRUSH, space, 17, 16, narrow=0.68), w, h, dx=dx)
     art.label(*record[:4], over(board, maps, (8, 8, 8)))
 
 

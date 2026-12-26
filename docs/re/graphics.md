@@ -10,8 +10,8 @@ before/after sheets.
 
 | Image | VRAM | bpp | Text | English |
 |---|---|---|---|---|
-| 000_1 | 832,0 128x256 | 4 | HUD helper tiles 壁 反 砂 泣 ね 猫 火; ひとやすみじゃ! (pause); boss names カミナリ たんたん坊 ガシャドクロ 輪入道 かまいたち 雪男雪女 白山坊 モウリョウ 大ムカデ 二口女 夜行さん ラグレシア フランケンシュタイン 吸血鬼ドラキュラ バックベアード | EN: tiles Nuri, Ittan, Suna, Kona, Nezu, Neko, Fire; "Break time!"; boss names of the glossary |
-| 023_0 | 768,256 192x256 | 4 | Seal: 水木しげる生誕80周年記念作品 | EN: "Shigeru Mizuki 80th Birthday Commemorative Work" |
+| 000_1 | 832,0 128x256 | 4 | HUD helper tiles 壁 反 砂 泣 ね 猫 火; ひとやすみじゃ! (pause); boss names カミナリ たんたん坊 ガシャドクロ 輪入道 かまいたち 雪男雪女 白山坊 モウリョウ 大ムカデ 二口女 夜行さん ラグレシア フランケンシュタイン 吸血鬼ドラキュラ バックベアード | EN: tiles Nuri, Ittan, Suna, Kona, Nezu, Neko, Tsuru (火 is つるべ火, the lamp of the Underground Cave); "Break time!"; boss names of the glossary |
+| 023_0 | 768,256 192x256 | 4 | Seal: 水木しげる生誕80周年記念作品 | EN: "Celebrating Shigeru Mizuki's 80th Birthday" |
 | 024_0 | 384,256 640x256 | 8 | Colour title logo ゲゲゲの鬼太郎 逆襲!妖魔大血戦, split over two pieces | EN: "GeGeGe no Kitaro / Counterattack! / The Great Yokai Battle" |
 | 024_1 | 576,0 320x256 | 4 | White logo with furigana; スタートボタンをおすのじゃ; menu: サウンド ステレオ モノラル 振動 オン オフ ゲーム難易度 かんたん ふつう むつかしい つづきから はじめから ずかん せってい 決定; ©水木プロ line | EN: same logo; "Press the START button!"; Sound Stereo Mono Rumble On Off Difficulty Easy Normal Hard Continue New Game Encyclopedia Options OK; Mizuki Pro |
 | 055_1 | 832,256 192x256 | 4 | Castle banner 妖怪城, 3 frames | EN: "Yokai Castle" |
@@ -73,4 +73,7 @@ before/after sheets.
 - Shop signs inside the credit pictures (大売出し, さとちゃん食堂, ナカムラ美容院) and gravestone or talisman writing in
   stage art are scenery and stay (D9). KONAMI logos (023_0) are already Latin.
 - 序章 and the other stage titles come from the text sections, not from graphics.
-- For phase 8: look for Japanese in the game that is neither in this list nor in the strings (game over screen).
+- Encyclopedia buttons (077-085): the cursor's two flames stand on both ends of the chosen board, so the lettering keeps to
+  x 20-86 of a friend's board (104 px) and 18-106 of a part's (128 px); measured over 14 frames of the flicker. The original's short names never reached them.
+- Every row above was seen in the running game (phase 8); `tools/phase8.py` maps each to its tour scene. The game has no
+  game-over screen.

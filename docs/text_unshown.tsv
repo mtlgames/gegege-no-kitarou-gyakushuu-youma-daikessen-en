@@ -1,0 +1,2 @@
+exe.8002334c	shown: tour scene "warning" (sheet warning_1); the EXE's warning screen has its own text routine, which the log does not hook
+exe.800e4b04	title of the save block: only the console's own memory card screen draws it, in Shift-JIS full-width letters

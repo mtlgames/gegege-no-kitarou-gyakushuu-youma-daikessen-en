@@ -10,6 +10,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Graphics: `python -X utf8 tools/gfx.py check` (every row of `docs/re/graphics.md` redrawn), `gfx.py sheet work/gfx/en [NAME ..]` (before/after sheets). Needs Pillow and numpy, as does the build
 - Built disc: `python -X utf8 tools/romcheck.py [--scan]` (text, EXE and every byte against dump and script; a redrawn frame needs its row in `docs/gfx_rects.tsv`, a sprite table change new rows in `docs/gfx_records.tsv` from `--records`). Phase 7 in one: `tools/phase7.py`
 - Smoke:    `python -X utf8 tools/smoke.py`  (the build if there is one, else the original; route `tools/routes/boot.txt`)
+- QA tour:  `python -X utf8 tools/tour.py [SCENE ..] [--jp]` (about a minute: every scene and string from cold boots into `work/qa/tour`, text compared dot by dot). Phase 8 in one: `tools/phase8.py`. After any change to the build: tour, then the review commands in `docs/status.md`
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Debug:    `python -X utf8 tools/debug/check.py [--rom CUE]` (all scene states in `work/states/`, edited saves, every string through the dialogue box via `viewall.py`; save editor `tools/debug/save.py`; notes `docs/re/debug.md`)
 - Release:  `python -X utf8 tools/release.py` (arrives with phase 9; never publish without the user)

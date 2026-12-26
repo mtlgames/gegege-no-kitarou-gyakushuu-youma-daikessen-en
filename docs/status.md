@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started.
+- **Phase:** 9. Release: not started.
 - **Done:** 0 Setup. 1 Recon (`docs/re/`). 2 Debug tool (`tools/debug/check.py`, 37 scenes; `docs/re/debug.md`).
   3 Identity build. 4 Extract (`script/*.json`, 582 strings). 5 Engine and marker build (`tools/debug/marker.py`; the
   marker build keeps the original pictures). 6 Translate: `tools/phase6.py` passes (script lint, text fit, story pass of
@@ -14,16 +14,22 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`docs/gfx_records.tsv`), lint and fit in the hook's check, box gate and Japanese scan in phase 7, `romdiff.py`
   vendored. The second review's one Important finding is fixed: the disc check compares every section but text and font
   with a fresh redraw of the dump (a lost credit picture or an empty boss name now fails). Not yet re-reviewed.
-- **Seen in the emulator with this text and these pictures:** title, menu, options, house menu, letter, map (2 of 15 place
-  labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo, Gashadokuro and Vampire Dracula, castle banner,
-  prologue, start and end of the credits, results with one stamp.
-- **Next (phase 8):** QA in the emulator: smoke, `docs/boxes.tsv`-backed text checks, routes through every scene with
-  contact sheets, `work/qa/manifest.tsv` + verdicts by codex (`vqa.py`), every graphics-text row seen in a zoomed
-  cold-boot shot.
-- **For phase 8, not seen in the emulator yet:** the prologue's control help (069_0), helper plaques and status-bar
-  tiles, the seal at boot, the other boss names, place labels, letter senders, encyclopedia pages, credits and stamps.
-  Tutorial at the house: `STATE=28`, `BYTES='800E95F8=3 800E95F9=3 800E93D0=2'`, `THEN='- 900 cross 4 - 200 cross 4 -
-  200 cross 4'`. All map places: bytes 800E95B8-C6 and 800E95F8-9600 = 3.
+  8 QA in the emulator: `tools/phase8.py` passes (smoke; codex verdicts on all 168 sheets of `tools/tour.py`, each beside the
+  original's; 580 of 582 strings on screen, 2 waived in `docs/text_unshown.tsv`; 41 centred boxes; all 43 graphics rows seen).
+  Fixed on the way: encyclopedia names under the cursor's flames, a cramped "Break time!", the seal's wording, and the
+  Tsurube-Bi tile ("Tsuru", was "Fire").
+- **What the tour does not show:** nobody has played the stages through. Warps show each stage's start, its dialogue and its
+  boss; every other line was checked alone in its box, not in its scene. The victory dialogues of the snow mountain, ice cave,
+  Hundredfoot Village, Yokai Castle, Frankenstein and Backbeard were only seen that way. Map labels, stamps, boss names and
+  the castle banner were put on screen by swapping sprite frames.
+- **Next (phase 9):** `tools/release.py` from the skill's `assets/release.py`, 4 page images in `docs/screenshots/`, README, and
+  agent playtesters through every chapter (`play.py`), above all the victory dialogues named above. Build and verify the zip
+  only; never publish.
+- **After any change to the build:** `tools/tour.py` and `tools/tour.py --jp`, then
+  `skill.py qa_gate.py init work/qa/manifest.tsv work/qa/tour --glob "*.png" --build build/kitarou_en.bin`,
+  `skill.py qa_gate.py todo work/qa/manifest.tsv work/qa/verdicts --out-dir work/qa/chunks` (empty the folder first),
+  `skill.py vqa.py codex work/qa/chunks/chunk_*.txt --verdicts work/qa/verdicts --brief docs/visual-qa-brief.md --glossary
+  glossary.md --jp work/qa/tour_jp --jobs 6 --passes 2`, then `tools/phase8.py`. Unchanged sheets keep their verdicts.
 - **Any change to `script/`** needs `python -X utf8 tools/story_review.py` again: `story_review.py check` (part of
   `phase6.py`) rebuilds the chapters and fails while the reviewed ones differ from the script.
 - **Resume points:** `work/states/<scene>.*` (regen with `check.py`); title menu needs circle, not cross.

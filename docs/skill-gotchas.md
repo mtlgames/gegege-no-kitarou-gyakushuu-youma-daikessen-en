@@ -14,3 +14,7 @@ One line each: the reference file it belongs in, then the fact.
 - `graphics.md` §Edit and re-import: labels cropped to their ink sit at different heights when they share a line ("Letter from" + "a Young Monk"); crop to the font's capital-to-descender box instead.
 - `pipeline.md` §Checks: `jp_left.py --slots` over full-width English (BIOS-font strings) reports it as kanji, read one byte out of step; add `--dbcs`.
 - `platform-ps1.md`: sprite records can say 4 bpp while the code draws the group at 8 bpp; if a sheet shows noise, render the group at the other depth before doubting the offsets.
+- `emulator-qa.md` §Visual QA: a sheet clean-up by `scene_*.png` also deletes the sheets of `scene_2` and `scene_max`; match `_\d+\.png` and compare the EN and JP file lists before the review.
+- `emulator-qa.md` §Debug tool: a poked index past its table hung the game and the emulator run waited 5 minutes for its timeout; look the range up in the disassembly before sweeping values.
+- `graphics.md` §Survey: draw every menu label with the cursor on it; flames at the ends of a board covered the first letter of the longer English names, and no unselected shot shows that.
+- `emulator-qa.md` §Hooks: swapping the frame number in the sprite objects shows every label of a group (15 map places, stamps, control help) in one short run instead of playing to each.

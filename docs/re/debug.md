@@ -35,10 +35,37 @@ File `BISLPM-87286KITA_BD`, one block. In the block: magic u32 0xCCCCDDDD at 0x2
 | Slot bytes | Restored to | Meaning |
 |---|---|---|
 | 0x00 | 0x800E945C | play time in frames (verified on the load screen) |
-| 0x04, 0x08 | 0x800E942C, 0x800E9440 | counters (guess: deaths, yokai beaten) |
-| 0x0C u16 | 0x800E9498 | 0xFFFF in a new game (guess: a bitmask) |
-| 0x0E-0x25 | 0x800E95B8 + 0x00-0x17 | story flags |
-| 0x26-0x2E | 0x800E95F8 | 9 flags (guess) |
-| 0x2F-0x37 | 0x800E9658 | 9 flags (guess) |
-| 0x38, 0x39 | 0x800E94C0, 0x800E9474 | unknown |
+| 0x04, 0x08 | 0x800E942C, 0x800E9440 | times defeated, yokai beaten (verified on the results screen, which shows up to 99 and 999) |
+| 0x0C u16 | 0x800E9498 | high byte (0x800E9499) = chosen friend: 0 Sunakake, 1 Konaki, 2 Nurikabe, 3 Ittan, 4 Neko, 5 Nezumi, 0xFF none; 6 hangs the game. Low byte unknown |
+| 0x0E-0x25 | 0x800E95B8 + 0x00-0x17 | story flags; the first 15 = 3 open the whole map |
+| 0x26-0x2E | 0x800E95F8 | the 9 letters: 1 = arrived, 3 = its stage is done |
+| 0x2F-0x37 | 0x800E9658 | order of the letters in the mailbox: 0 Young Monk, 1 Mountaineers, 2 Mansion's Owner, 3 Girl, 4 Hunter, 5 Coal Miner, 6 Village Children, 7 Villager, 8 Woodcutter |
+| 0x38, 0x39 | 0x800E94C0, 0x800E9474 | difficulty (the life bar starts at (3 - it) * 5); unknown |
 | 0x3B | | 1 = slot in use |
+
+## QA tour (verified: `python -X utf8 tools/tour.py`, 60 scenes and 580 strings, about a minute)
+`tools/tour.py` boots every scene of its table cold and writes sheets to `work/qa/tour` (`--jp`: the same frames of the
+original to `work/qa/tour_jp`), logs for `textcover.py` to `work/qa/cover`, and `build/strings.tsv`. Every string is also shown
+alone in its own box and compared with `script/` dot by dot. Its Lua scripts, all after `warp.lua`:
+- `textlog.lua`: `DRAW <frame> <id> <slot> <section checksum>` from the text routine 0x80033758.
+- `boss.lua`: GOD refills the life, KILL ends the fight so the victory dialogue plays (works for Tantanbo in the
+  prologue, Moryo, Kaminari, Gashadokuro, Rafflesia and Dracula; not for Frankenstein, Backbeard or the ice cave), NAMES shows the 16 boss names.
+- `tour.lua`: CUT shoots each line of dialogue; FORCE makes a sprite show each frame of a list (map labels, stamps, help).
+- `boxview.lua`: any string of any section in its own box, on the letter screen (it closes itself after 500 frames).
+
+Timing: the warp is at frame 3165; `warp.lua`'s own presses run on, so the keys in THEN start at frame 3736. Leave 200 frames
+between a menu's change and the next press: shorter gaps lost presses in some runs.
+
+| Address | What |
+|---|---|
+| 0x800E9425 u8 | boss of the status bar; name frame = table 0x800201A4[it] (16, 18, 20-29, 32-35); 0 = none |
+| 0x800E94DC, 0x800E9420 s32 | boss HP as the bar shows it, and its maximum. The real HP is s16 +0x1C of the boss's object; HP 0 with u16 +0x58 = 1 (hit) kills it |
+| 0x800E950A s16 | power left of the chosen friend; maximum in table 0x800E4640 |
+| 0x800E93F0 s16 | Kitaro's life, 10 = full on Normal; at 0 the game asks for state 28 |
+| 0x800E93D0 = 2, letters 0 and 1 = 3 | at the house: "Our friends have come running", then "Friends" can be chosen in the menu |
+| 0x800E94A4, 0x800E94A8 | camera limits |
+
+Sprite objects: 320 of 0xB4 bytes at 0x800E9884, the current one's address at 0x800E94C4. +2 u16 section type, +4 flags
+(bit 0 hidden), +0x0B u8 frame, +0x20 / +0x24 x / y (px << 16), +0x44 u16 group, +0x5C its routine.
+Status bar (type 0xD) group 2: 16-21 friend tiles, 22 empty, 26 locked, 57 Tsurube-Bi (Underground Cave), 33 pause, 39-54 boss
+names. The routine at 0x80034A70 sets the friend tile again each frame, so poke 0x800E9499, not the frame.
