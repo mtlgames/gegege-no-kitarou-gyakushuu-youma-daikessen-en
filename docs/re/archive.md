@@ -32,6 +32,12 @@ address, else handler `table[type & 0xFF]` (table at 0x8002007C).
 | 0x05-0x08, 0x0A, 0x11 | sprite, map and object data (guess) | |
 | 0x80010000, 0x80012800 | palettes (BGR555) | that RAM address |
 
+## Rebuild (verified: `tests/test_identity.py`)
+`build.py`: `dumpsxiso` (relative `-x`), `fad.unpack_entry`/`pack_entry`/`pack` (rewrites the EXE index), `mkpsxiso`.
+With no edits the image has the dump's SHA-1. Every entry is exactly as many sectors as its sections need, with zero
+padding and no gaps. `fad.pack` refuses an entry over 258 sectors and a text section over 0x1654 bytes. Whether the
+game still finds `KITA.STR` after `DATA.FAD` grows is untested.
+
 ## RAM map (from the loader, plus one dump in the first dialogue)
 | Range | Use |
 |---|---|

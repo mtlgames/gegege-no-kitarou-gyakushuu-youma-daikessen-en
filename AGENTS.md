@@ -3,7 +3,7 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: read SKILL.md in the folder `python tools/skill.py` prints). Read it before ROM, text or QA work. `python -X utf8 tools/skill.py <script.py> <args>` runs a skill script from any shell.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`        -> build/kitarou_en.cue + .bin (arrives with phase 3; checks the dump against `rom.sha1` first)
+- Build:    `python -X utf8 build.py`        -> build/kitarou_en.cue + .bin (checks the dump against `rom.sha1` first; no edits yet, so it equals the dump)
 - Check:    `python -X utf8 tools/check.py`  (dump hash + tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/smoke.py`  (the build if there is one, else the original; route `tools/routes/boot.txt`)
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)

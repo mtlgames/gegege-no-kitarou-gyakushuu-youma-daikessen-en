@@ -16,6 +16,8 @@ EXE_BASE = 0x8001F800  # RAM address of EXE file offset 0
 INDEX, INDEX_END = 0x800E234C, 0x800E2754
 SECTOR = 2048
 T_IMAGE, T_FONT, T_CODES, T_TEXT = 0x00, 0x12, 0x13, 0x14
+LOAD_BUFFER, ENTRY_MAX = 0x8011E800, 258  # sectors; the font starts right after
+TEXT_MAX = 0x1654  # largest original text section; raise only once the buffer's end is proven
 
 
 def index(exe):
@@ -35,6 +37,41 @@ def sections(entry):
         if rec == (0, 0, 0):
             return out
         out.append(rec)
+
+
+def unpack_entry(entry):
+    """[(type or RAM address, bytes)] of an entry's sections."""
+    return [(typ, entry[off:off + size]) for off, typ, size in sections(entry)]
+
+
+def pack_entry(secs):
+    """Inverse of unpack_entry: section table, zero record, sections back to back, zero-padded to a sector."""
+    pos = (len(secs) + 1) * 12
+    table, body = bytearray(), bytearray()
+    for typ, data in secs:
+        if typ == T_TEXT and len(data) > TEXT_MAX:
+            raise ValueError(f"text section is {len(data):#x} bytes, limit {TEXT_MAX:#x} (docs/re/archive.md)")
+        table += struct.pack("<3I", pos, typ, len(data))
+        body += data
+        pos += len(data)
+    out = bytes(table) + bytes(12) + bytes(body)
+    return out + bytes(-len(out) % SECTOR)
+
+
+def pack(exe, blobs):
+    """(EXE with the index rewritten, DATA.FAD) for the entries in index order; destinations are kept."""
+    if len(blobs) != len(index(exe)):
+        raise ValueError(f"{len(blobs)} entries, the index has {len(index(exe))}")
+    new_exe, at = bytearray(exe), 0
+    for i, ((_, _, dest), blob) in enumerate(zip(index(exe), blobs)):
+        if len(blob) % SECTOR:
+            raise ValueError(f"entry {i}: not a whole number of sectors")
+        count = len(blob) // SECTOR
+        if dest == LOAD_BUFFER and count > ENTRY_MAX:
+            raise ValueError(f"entry {i}: {count} sectors, limit {ENTRY_MAX} (it would overwrite the font)")
+        struct.pack_into("<HHI", new_exe, INDEX - EXE_BASE + i * 8, at, count, dest)
+        at += count
+    return bytes(new_exe), b"".join(blobs)
 
 
 def strings(section):
