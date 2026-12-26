@@ -26,6 +26,14 @@ can replace every glyph.
 A code missing from the list draws glyph 0 (blank). The original has this bug itself: 準備 in entries 028, 040, 053 and
 058 (string 2) and 序章 (069.35) show as spaces.
 
+## Extraction (verified: `tests/test_extract.py`)
+`tools/gametext.py dump` writes `script/NNN.json` (one per text section, ids `NNN.SS`) and `script/exe.json`: 582
+strings, 442 distinct. A repeated string carries `same` (first id with that Japanese); give it English only to differ.
+`[n]` is a line break, `[XX]` a raw byte. The test proves: every string roundtrips, repacking each section's `jp` gives
+the original bytes, and a scan of the EXE, every non-bitmap section and `OUTDAT.BIN` finds no other Japanese run.
+It cannot see text built from code (glyph codes as immediates) or drawn in images: the phase-5 marker build and
+`graphics.md` cover those.
+
 ## Drawing (verified: disassembly, single call chain)
 - 0x80033758 `(string id, slot)`: string = 0x801AB000 + table[id]. 68 call sites; the only way in.
 - 0x80033818 `(string, slot)`: walks the characters, linear search in the code list, column and row counters.
