@@ -2,7 +2,11 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: passed. `release/GeGeGe_no_Kitarou_Gyakushuu_EN_v1.0.zip` built and verified (not published).
+- **Phase:** done. v1.0 published 2026-12-27 (public repo, tag `v1.0`, zip SHA-1 `8209385885649163d78034c2e32257dd4d8bda10`):
+  https://github.com/mtlgames/gegege-no-kitarou-gyakushuu-youma-daikessen-en/releases/tag/v1.0
+- **Cleaned after publishing** (`tools/clean.py --yes`): `build/`, most of `work/` and the emulator, armips and xdelta3
+  downloads are gone. Before working again: `skill.py fetch_emu.py` for `pcsx`, `armips` and `xdelta3`, then `build.py`.
+  Kept: `rom/`, `release/`, `tools/bios/`, `work/states/`, the QA verdicts and the sheets they cover.
 - **Done:** 0 Setup. 1 Recon (`docs/re/`). 2 Debug tool. 3 Identity build. 4 Extract (582 strings). 5 Engine and marker
   build. 6 Translate. 7 Insert, fit, check (`tools/phase7.py`). 8 QA tour (`tools/phase8.py`). 9 Release
   (`tools/release.py --version 1.0`; zip README `docs/release/README.md`, page shots `docs/screenshots/`).
@@ -29,7 +33,6 @@ Updated at the end of every session. Keep it to what the next session needs; his
   was removed (100-103, 106, 107, 110, 111, 116, 117) and on the title's moon; plaque names break over lines
   ("Neko-/Musu-/me", "Konaki/-Jijii"); the dots of "Konaki-Jijii" touch its button's edge.
 - **Waiting on the user (nothing blocks the work):**
-  - Publishing the release is yours: it is built, not uploaded.
   - Defaults you can overrule, in `docs/decisions.md`: D9 scenery signs stay Japanese, D10 English title, D11 pun place
     names, D13 short helper tiles.
   - Staff name readings are the most likely ones, not confirmed by a source. Least certain: Takehiro Hasu (蓮岳大), Takeshi

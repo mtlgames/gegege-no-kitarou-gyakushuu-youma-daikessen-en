@@ -21,3 +21,4 @@ D1-D8 are the owner's standing answers for the unattended runs (given in the run
 | D11 | 2026-12-26 | Pun place names | literal, romaji, English pun | Agent's default: 樹怪 Spookwood, 百足村 Hundredfoot Village. The owner can overrule |
 | D12 | 2026-12-26 | Staff names without a confirmed reading | leave in Japanese, most likely reading | Agent's default: most likely reading, because credits are English (D3); listed under "Waiting on the user" in `docs/status.md` |
 | D13 | 2026-12-26 | Helper tiles in the status bar (one kanji, 18 px) | keep the kanji, short names | Agent's default: start of the name (Nuri, Ittan, Suna, Kona, Nezu, Neko, and Tsuru for 火 = Tsurube-Bi); a full name does not fit, and the plaques show it in full |
+| D14 | 2026-12-27 | Publish v1.0 | - | Owner: publish, then clean up. Repo made public, release v1.0 on GitHub |

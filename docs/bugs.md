@@ -1,6 +1,6 @@
 # Playtest findings
 
-Five agent playtesters (docs/playtester-brief.md), 2026-12-26; their sessions are in `work/playtest/`. Each line is
+Five agent playtesters (docs/playtester-brief.md), 2026-12-26; their sessions were deleted after the release. Each line is
 fixed or waived with the reason. No blocker, overflow, garbled glyph or wrong name was found.
 
 - [x] credits "The End" - text - the sound of his sandals still lettered in Japanese down the grass (a missed survey row,
