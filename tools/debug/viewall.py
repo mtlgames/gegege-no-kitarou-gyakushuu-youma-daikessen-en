@@ -41,7 +41,8 @@ def view(args, entry, count):
                         "--script", "tools/debug/warp.lua", "--script", "tools/debug/viewer.lua",
                         "--var", f"SCENE='{SCENE[entry]}'", "--var", f"START={START}", "--debugger",
                         "--frames", str(START + STEP * count + 60)],
-                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                       cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
     log = os.path.join(out, "log.txt")
     text = open(log, encoding="utf-8", errors="replace").read() if os.path.exists(log) else ""
     shots = sorted(glob.glob(os.path.join(out, "v*.png")))

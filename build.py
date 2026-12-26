@@ -30,7 +30,8 @@ def tool(name):
 
 
 def run(cwd, *cmd):
-    done = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, errors="replace")
+    # stdin=DEVNULL: without it Windows Python reads the parent's handle, which may be invalid (no console)
+    done = subprocess.run(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
     if done.returncode:
         sys.exit(f"{os.path.basename(cmd[0])} failed ({done.returncode}):\n{done.stdout}{done.stderr}")
 
