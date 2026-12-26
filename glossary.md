@@ -46,6 +46,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | ラグレシア | Rafflesia | | female, flower yokai | Ragresia |
 | フランケンシュタイン | Frankenstein | | the monster | |
 | ドラキュラ | Dracula | | | |
+| 吸血鬼ドラキュラ | Vampire Dracula | | the boss bar's full name | |
 | バックベアード / ベアード | Backbeard | | "Beard" alone reads as a beard in English | |
 | 山田 | Yamada | | villager in the prologue | |
 | 村人 | Villager | | | |

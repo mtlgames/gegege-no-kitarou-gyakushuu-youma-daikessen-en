@@ -116,7 +116,7 @@ BOSSES = [  # record offset, name, cell u, v, w (19 px high unless given)
     (0xA630, "Gashadokuro", 0, 137, 84, 19), (0xA650, "Wanyudo", 0, 156, 64, 19), (0xA670, "Yagyo-san", 64, 156, 68, 19),
     (0xA6B0, "Tantanbo", 84, 137, 64, 19), (0xA6D0, "Futakuchi-Onna", 0, 80, 100, 19),
     (0xA6F0, "Kamaitachi", 0, 118, 72, 19), (0xA710, "Frankenstein", 0, 99, 88, 19),
-    (0xA730, "Rafflesia", 132, 156, 64, 19), (0xA750, "Dracula", 160, 99, 48, 19), (0xA770, "Backbeard", 72, 118, 68, 19)]
+    (0xA730, "Rafflesia", 132, 156, 64, 19), (0xA750, "Vampire Dracula", 56, 216, 106, 19), (0xA770, "Backbeard", 72, 118, 68, 19)]
 TILES = [("Nuri", 0, 0), ("Ittan", 24, 0), ("Suna", 48, 0), ("Kona", 0, 24), ("Nezu", 24, 24), ("Neko", 48, 24),
          ("Fire", 8, 208)]
 
@@ -676,7 +676,7 @@ def pictures(archive, name):
     if name == "hud":
         vram = sprites.Vram([archive[0]])
         out = [vram.picture(HUD, clut, *rect) for clut, rect in ((0x7FC2, (0, 0, 72, 48)), (0x7FC0, (72, 40, 104, 32)),
-                                                                 (0x7FC2, (8, 208, 48, 24)), (0x7FC7, (0, 72, 208, 136)))]
+                                                                 (0x7FC2, (8, 208, 48, 24)), (0x7FC7, (0, 72, 208, 168)))]
     elif name in ("credits", "ending"):
         for e in range(98, 122) if name == "credits" else (123,):
             art = Art(archive, 0, 97, e)

@@ -8,6 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py`  (dump hash + tests; the pre-commit hook runs this)
 - Script:   `python -X utf8 tools/batches.py lint` (glossary, tags, fit; `fix FILE` applies corrections), then `tools/story_review.py` (codex re-reads the chapters that changed). All of phase 6 in one: `tools/phase6.py`
 - Graphics: `python -X utf8 tools/gfx.py check` (every row of `docs/re/graphics.md` redrawn), `gfx.py sheet work/gfx/en [NAME ..]` (before/after sheets). Needs Pillow and numpy, as does the build
+- Built disc: `python -X utf8 tools/romcheck.py` (writes outside what the translation owns; a redrawn frame needs its row in `docs/gfx_rects.tsv`). Phase 7 in one: `tools/phase7.py`
 - Smoke:    `python -X utf8 tools/smoke.py`  (the build if there is one, else the original; route `tools/routes/boot.txt`)
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Debug:    `python -X utf8 tools/debug/check.py [--rom CUE]` (all scene states in `work/states/`, edited saves, every string through the dialogue box via `viewall.py`; save editor `tools/debug/save.py`; notes `docs/re/debug.md`)

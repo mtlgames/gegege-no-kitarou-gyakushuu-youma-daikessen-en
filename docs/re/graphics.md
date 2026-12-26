@@ -61,6 +61,8 @@ before/after sheets.
 - Some groups are drawn with 256 colours although their records say 16: `sprites.DEEP`.
 - Palettes: section type 0x80010000, loaded at VRAM (0,480), 512 bytes a row. Screen position = x + 128, y + 128.
 - Status bar (boss names, helper tiles, pause): entry 3 section 0 (type 0xD), records 0xA050-0xA7E0, page 0xD.
+  u 56-255, v 216-255 of that page is blank and the game never writes it (VRAM of all 38 scene states):
+  "Vampire Dracula" sits at u56 v216, 106x19.
 - Results screen (image 097_1): group 2 of entries 123-128, the same in all six.
 - Credits 098-121: 8 bpp pictures. Even entries load at 640,256 and are cut like entry 97 group 3 frame 0 (page 0x1A);
   odd ones at 512,256, like group 2 frame 0 (page 0x18).

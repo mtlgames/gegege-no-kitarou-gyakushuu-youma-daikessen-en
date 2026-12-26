@@ -2,24 +2,20 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started, though the build already inserts all text and all redrawn graphics.
+- **Phase:** 8. QA in the emulator: not started.
 - **Done:** 0 Setup. 1 Recon (`docs/re/`). 2 Debug tool (`tools/debug/check.py`, 37 scenes; `docs/re/debug.md`).
   3 Identity build. 4 Extract (`script/*.json`, 582 strings). 5 Engine and marker build (`tools/debug/marker.py`; the
   marker build keeps the original pictures). 6 Translate: `tools/phase6.py` passes (script lint, text fit, story pass of
   11 chapters by codex, all 43 survey rows redrawn by `tools/gfx.py`). codex also reviewed the redraws: no Critical, all
-  Important fixed; the Minors left are listed below.
+  Important fixed; the Minors left are listed below. 7 Insert, fit, check: `tools/phase7.py` passes (phase 6 plus
+  `tools/romcheck.py`: disc, EXE, archive and picture diff against the dump; `docs/polish.md` ticked). The boss bar
+  now reads "Vampire Dracula" (new cell at u56 v216 of page 0xD, seen in the fight).
 - **Seen in the emulator with this text and these pictures:** title, menu, options, house menu, letter, map (2 of 15 place
-  labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo and Gashadokuro, castle banner,
+  labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo, Gashadokuro and Vampire Dracula, castle banner,
   prologue, start and end of the credits, results with one stamp.
-- **Next (phase 7):** the one-command check: `batches.py lint`, control codes, `romdiff.py` with the allowed ranges,
-  `docs/polish.md` fully ticked, `gfx.py check`. Set it as the phase's `check` in `docs/status.json`.
-  Left from the phase 6 review (its Critical and Important findings are fixed):
-  - `gfx.py check` only proves that a row's bytes changed. Add the rectangle check of `docs/graphics-brief.md`: per image,
-    the text rects, no changed pixel outside them (`rectcover.py --new`), every label inside them changed; compare
-    sprites one by one where cells moved.
-  - Boss bar: "Dracula" should be "Vampire Dracula" (吸血鬼ドラキュラ; add the full form to the glossary). It needs a
-    106 x 19 px cell; the cells `hud()` clears are full. Blank in the original image: u 56-255, v 216-255 of page 0xD;
-    check in the emulator that the game never writes there, then move the cell.
+- **Next (phase 8):** QA in the emulator: smoke, `docs/boxes.tsv`-backed text checks, routes through every scene with
+  contact sheets, `work/qa/manifest.tsv` + verdicts by codex (`vqa.py`), every graphics-text row seen in a zoomed
+  cold-boot shot.
 - **For phase 8, not seen in the emulator yet:** the prologue's control help (069_0), helper plaques and status-bar
   tiles, the seal at boot, the other boss names, place labels, letter senders, encyclopedia pages, credits and stamps.
   Tutorial at the house: `STATE=28`, `BYTES='800E95F8=3 800E95F9=3 800E93D0=2'`, `THEN='- 900 cross 4 - 200 cross 4 -
