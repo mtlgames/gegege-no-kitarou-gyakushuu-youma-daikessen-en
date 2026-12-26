@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CUE = "rom/GeGeGe no Kitarou - Gyakushuu! Youma Daikessen (Japan).cue"
-SAVE_KEYS = ("- 700 cross 4 - 100 down 4 - 30 down 4 - 30 circle 4 - 200 circle 4 - 400 circle 4 - 200 up 4 - 30 "
+SAVE_KEYS = ("- 700 cross 4 - 200 down 4 - 30 down 4 - 30 circle 4 - 200 circle 4 - 400 circle 4 - 200 up 4 - 30 "
              "circle 4 - 600")   # hub menu > record > slot 1 > overwrite "yes"
 LOAD_ROUTE = ("1900 -;4 start;100 -;4 start;100 -;4 start;100 -;4 start;100 -;4 start;400 -;4 start;400 -;"
               "4 down;100 -;4 circle;300 -;4 circle;300 -;4 circle;300 -;4 up;60 -;4 circle;300 -;4 circle;600 -")

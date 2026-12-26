@@ -1,0 +1,8 @@
+# Text boxes, measured in the marker build by tools/debug/marker.py (which writes the shots). tools/entext.py GROUPS holds the budgets and its check enforces them.
+# group	wrap	line_max	shot	note
+dialogue	px	230	work/qa/shots/box_dialogue.png	3 lines of 230 px at (86,180); also hub letters and the encyclopedia. A 4th line would touch the blinking eye at (299,218)
+name	px	74	work/qa/shots/box_name.png	2 lines of 74 px at (10,180), in blue; the dialogue starts at x 86
+title	px	240	work/qa/shots/box_title.png	1 line at (40,192), centred on x 160 with [c]
+message	px	240	work/qa/shots/box_choice.png	4 lines of 240 px at (40,180); yes/no highlight boxes on line 4, centred on x 124 and 214
+caption	px	180	work/qa/shots/box_caption.png	1 line at (70,112) on black, centred on x 160 with [c]
+warning	px	17	work/qa/shots/box_warning.png	BIOS font, 4 lines of 17 full-width letters at (16,84); forced on screen with tools/debug/warning.lua

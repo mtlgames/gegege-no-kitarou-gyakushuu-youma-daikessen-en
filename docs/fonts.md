@@ -5,5 +5,4 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/ark12.txt` | Ark Pixel Font by TakWolf, 12 px proportional, Latin, 2026.11.10 (https://github.com/TakWolf/ark-pixel-font) | SIL OFL 1.1 (`fonts/ark-pixel-OFL.txt`) | yes, as rendered glyphs; keep the licence text in the release README | all text drawn by the game's text engine | baked to dots (copied from the owner's kaitou-ranma-miyabi-en, `tools/bake_font.py` there); `tools/entext.py` narrows the space to 4 px |

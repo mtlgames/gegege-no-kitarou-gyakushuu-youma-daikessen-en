@@ -3,7 +3,8 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: read SKILL.md in the folder `python tools/skill.py` prints). Read it before ROM, text or QA work. `python -X utf8 tools/skill.py <script.py> <args>` runs a skill script from any shell.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`        -> build/kitarou_en.cue + .bin (checks the dump against `rom.sha1` first; no edits yet, so it equals the dump)
+- Build:    `python -X utf8 build.py`        -> build/kitarou_en.cue + .bin (checks the dump against `rom.sha1` first; an untranslated string shows as its id)
+- Text fit: `python -X utf8 tools/entext.py check` (box widths, lines, glyphs, section sizes). Marker tour, about a minute: `python -X utf8 tools/debug/marker.py` (every string and box in the emulator)
 - Check:    `python -X utf8 tools/check.py`  (dump hash + tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/smoke.py`  (the build if there is one, else the original; route `tools/routes/boot.txt`)
 - Warp:     `python -X utf8 tools/skill.py emu.py <cue> --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='hub'" --debugger --frames 4600 --shot-every 300` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
@@ -21,7 +22,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Subagents: dispatch the agent types (translator, reviewer, visual-qa, playtester, graphics) shipped by the plugin as `translate-retro-game:<type>` (Claude Code), `.codex/agents/` (Codex) or `.opencode/agents/` (opencode), never general-purpose: their short tool list cuts each agent's start-up context from ~43k to ~9k tokens.
 - The user's decisions, with the options and reasons: `docs/decisions.md`. Read it before asking the user anything; add each new ruling there the same session.
 - Player bug reports: GitHub issues (`gh issue list --label bug`). Copy the attached save into `work/states/`, reproduce in the emulator, fix, commit with `Fixes #N`, and update `docs/status.md`.
-- Game facts that bite: menus confirm with circle; speaker names and helper lines are duplicated in every stage's text section; an archive entry may not exceed 258 sectors, a text section 0x1654 bytes until the buffer's end is proven (`docs/re/`).
+- Game facts that bite: menus confirm with circle; speaker names and helper lines are duplicated in every stage's text section; an archive entry may not exceed 258 sectors, a text section 0x2000 bytes (`docs/re/`).
 - Independent slow jobs (tours, sweeps) run in parallel and start from a savestate where they can; emu.py queues for the machine's shared emulator slots.
 
 ## Status

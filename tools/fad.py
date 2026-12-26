@@ -17,7 +17,7 @@ INDEX, INDEX_END = 0x800E234C, 0x800E2754
 SECTOR = 2048
 T_IMAGE, T_FONT, T_CODES, T_TEXT = 0x00, 0x12, 0x13, 0x14
 LOAD_BUFFER, ENTRY_MAX = 0x8011E800, 258  # sectors; the font starts right after
-TEXT_MAX = 0x1654  # largest original text section; raise only once the buffer's end is proven
+TEXT_MAX = 0x2000  # text goes to 0x801AB000 and the type 8 loader (0x80032800) writes from 0x801AD000
 
 
 def index(exe):

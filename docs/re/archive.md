@@ -35,16 +35,17 @@ address, else handler `table[type & 0xFF]` (table at 0x8002007C).
 ## Rebuild (verified: `tests/test_identity.py`)
 `build.py`: `dumpsxiso` (relative `-x`), `fad.unpack_entry`/`pack_entry`/`pack` (rewrites the EXE index), `mkpsxiso`.
 With no edits the image has the dump's SHA-1. Every entry is exactly as many sectors as its sections need, with zero
-padding and no gaps. `fad.pack` refuses an entry over 258 sectors and a text section over 0x1654 bytes. Whether the
-game still finds `KITA.STR` after `DATA.FAD` grows is untested.
+padding and no gaps. `fad.pack` refuses an entry over 258 sectors and a text section over 0x2000 bytes. `DATA.FAD`
+may change size: the game looks its files up by name at boot (verified: `marker.py` compares the voice file's position in
+RAM, 0x800E282C + 0x50, with the built image, whose archive is shorter).
 
 ## RAM map (from the loader, plus one dump in the first dialogue)
 | Range | Use |
 |---|---|
 | 0x8001F000-0x8001F800 | font codes (0x4E0 used) |
 | 0x8011E800-0x8019F800 | entry load buffer |
-| 0x8019F800-0x801AB000 | font: 0xB130 used of 0xB800 (651 glyphs at most) |
-| 0x801AB000-0x801AD000? | text section: largest original 0x1654. The dump is zero from the end of the text to 0x801AD000, so the limit is 0x2000 (**guess**: find the owner of 0x801AD000 before using more than 0x1654) |
+| 0x8019F800-0x801AB000 | original font: 0xB130 used of 0xB800. English build: font, then the text bitmaps (`text.md`) |
+| 0x801AB000-0x801AD000 | text section: largest original 0x1654, limit 0x2000 (verified: the type 8 loader at 0x80032800 writes from 0x801AD000, and no code builds an address in between) |
 
 Free-space candidates, zero in that one dump and not yet proven: 0x800FFFDE (0xA022), 0x801E1EFF (0xD101),
 0x801F089F (0xF13D, holds the stack at the top). Trap-fill before use.

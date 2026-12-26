@@ -7,4 +7,7 @@ One line each: the reference file it belongs in, then the fact.
 - `platform-ps1.md`: PCSX-Redux ignores a `pc` written from a Lua breakpoint; to call a game function, poke a stub into free RAM, point a main-loop `jal` at it and call `PCSX.invalidateCache()` (without it the old instructions run).
 - `emulator-qa.md` §Debug tool: `--var KEYS=...` is refused (driver global); a string viewer also needs the box sprites made on stages that have no intro dialogue.
 - `pipeline.md` §Checks: a harness may run checks with an invalid Windows stdin handle; `subprocess.run(capture_output=True)` in that top process (a test calling the build in-process) raises WinError 6, so pass `stdin=subprocess.DEVNULL`.
+- `platform-ps1.md`: libcd's modified-console warning has a Japanese and an English record; the English one reads its font from a US BIOS address, so on a Japanese game write full-width Shift-JIS into the Japanese record instead of pointing it at the English text.
+- `pipeline.md` §Marker: set-x codes let a marker put its "|" on the exact last column in a few bytes, so 90-string sections still fit their buffer; comparing screenshots with the font dot by dot then replaces reading the sheets.
+- `emulator-qa.md` §Debug tool: a menu route with 100 frames before the next press missed it in 1 run of 3 of the same build; leave 200 after a screen change.
 - `setup.md`: image names with spaces and `!` are awkward in nested quoting (doctor.py --smoke); a small `tools/smoke.py` avoids it.

@@ -1,6 +1,6 @@
 """Identity: unpack and repack with no edits gives back the original bytes. Keep green forever.
 
-Once build.py inserts translations, the disc test must build with those steps off.
+The disc is built with the edits off (edits=False).
 """
 import hashlib
 import os
@@ -27,7 +27,7 @@ class Identity(unittest.TestCase):
     def test_disc_rebuilds(self):
         out = os.path.join(ROOT, "build", "identity")
         self.addCleanup(shutil.rmtree, out, ignore_errors=True)
-        cue = build.build(out)
+        cue = build.build(out, edits=False)
         with open(cue[:-4] + ".bin", "rb") as f:
             got = hashlib.file_digest(f, "sha1").hexdigest()
         with open(disc.dump_path(), "rb") as f:

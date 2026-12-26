@@ -1,7 +1,7 @@
 -- Scene name -> screen state (docs/re/debug.md). state: what the game's set_state gets instead of New Game's 32.
 -- keys: presses after the warp; late: {frame, "addr=val"} pokes once the first area is up. Each scene's proof flag
 -- and run length are in scenes.tsv (entry number of the text/stage loaded last, at 0x800E9434).
-local hub_menu = "- 700 cross 4 - 100 "            -- the hub opens on the post list; cross backs out to its menu
+local hub_menu = "- 700 cross 4 - 200 "            -- the hub opens on the post list; cross backs out to its menu
 local title = "- 500 start 4 - 200 "               -- title screen -> title menu
 return {
   -- front end

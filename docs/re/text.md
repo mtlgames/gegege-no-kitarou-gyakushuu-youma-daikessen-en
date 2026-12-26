@@ -40,14 +40,31 @@ It cannot see text built from code (glyph codes as immediates) or drawn in image
 - 0x80033794 `(glyph, column, row, slot)`: LoadImage of one glyph to VRAM x = 512 + column*3 (12 px),
   y = slot*64 + row*12. 5 rows per slot. The finished block is then shown as sprites.
 
-Text is pre-rendered into VRAM, not drawn per character, so a VWF only has to replace 0x80033818/0x80033794: compose a
-line in RAM and upload it once. The VRAM block starts at x=512 and stage images start at x=576 in most stages: 64
-halfwords = **256 px per line at 4bpp**, and the sprite that shows a slot may be narrower. Measure both in phase 5.
+Text is pre-rendered into VRAM, not drawn per character: a slot is 64 halfwords (256 px at 4bpp) x 64 rows at
+(512, slot*64), and every text sprite shows 255 x 64 px of it. Slot 0 = text, slot 1 = speaker name.
+
+## English engine (verified: `tools/debug/marker.py`, every string and box dot by dot against the font)
+`src/text.asm` replaces both drawers with `draw_text(string, slot)`: it composes the slot's bitmap in RAM and uploads it
+once. LoadImage is queued, so each slot keeps its own buffer. `tools/entext.py` holds the font, encoder and box checks.
+- Bytes: 0 = end, 0x0A = new line, `01 nn` = set x to nn px, 0x20.. = glyph (ASCII order, then “”‘’…–—é·×○△□→←↑↓♥★♪).
+- Tags in `en`: `[n]` new line, `[c]` centre the line (title, message, caption), `[x=NN]` position.
+- Font section 0x12 = 32-byte records (12 u16 rows, bit 0 = left; advance at +24) at 0x8019F800; bitmaps at
+  0x801A0800-0x801A8800, room the Japanese font used. The code list (section 0x13) is no longer read.
+- Untranslated strings are built as marker lines (id, and "|" on the last column the box allows).
+
+| Group (`entext.GROUPS`) | Box | Budget |
+|---|---|---|
+| dialogue (also letters, encyclopedia) | (86,180) | 3 lines of 230 px; the blinking eye sits at (299,218) |
+| name | (10,180) | 2 lines of 74 px |
+| title (stage name) | (40,192) | 1 line of 240 px, centred |
+| message (068.55-79) | (40,180) | 4 lines of 240 px; yes/no must be `entext.choice_line()` on line 4 (highlight boxes are fixed) |
+| caption (087.00, 087.10) | (70,112) | 1 line of 180 px, centred |
+| warning | (16,84) | 4 lines of 17 letters |
 
 ## Strings outside DATA.FAD
 | RAM address | Text | Note |
 |---|---|---|
-| 0x8002334C, 0x8002335F, 0x80023374 | 強制終了しました。/ 本体が改造されている / おそれがあります。 | modified-console warning, next to its English twin at 0x800232F8. Its drawing path is not traced |
+| 0x8002334C, 0x8002335F, 0x80023374 | 強制終了しました。/ 本体が改造されている / おそれがあります。 | modified-console warning, drawn by 0x800C7544 from the record at 0x800E5F20 (`u16 mode; u8 cell width, lines?; u16 x, y; u32 string`) with the BIOS kanji font: Shift-JIS pairs only, 17 px apart, lines 18. The English twin (0x800232F8, record 0x800E5F2C) uses a font address of another console region, so the build writes full-width letters over both. `tools/debug/warning.lua` forces it on screen |
 | 0x800E4B04 | ゲゲゲの鬼太郎　逆襲！妖魔大血戦 | memory card save title (Shift-JIS, the BIOS card manager shows it) |
 
 Scan used: runs of Shift-JIS kana/kanji ending in a control byte over the whole EXE. `OUTDAT.BIN` has none.

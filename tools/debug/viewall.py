@@ -26,6 +26,7 @@ SCENE = {26: "graveyard", 28: "forest", 31: "kaminari", 32: "haunted_house", 35:
          55: "youkai_castle", 58: "castle_hall", 59: "frankenstein", 62: "rafflesia", 64: "dracula",
          66: "backbeard_path", 67: "backbeard", 68: "hub", 69: "prologue", 77: "ency_list", 87: "ending_house"}
 START, STEP = 3850, 12   # first string's frame and frames per string (viewer.lua)
+LATE = {32: 4350, 46: 4350}  # scenes whose own dialogue ends in a fade while the viewer would be running
 
 
 def counts():
@@ -35,12 +36,13 @@ def counts():
 
 def view(args, entry, count):
     out = os.path.join(args.out, f"{entry:03d}")
+    start = args.start or LATE.get(entry, START)
     for old in glob.glob(os.path.join(out, "v*.png")):
         os.remove(old)
     r = subprocess.run([sys.executable, "-X", "utf8", "tools/skill.py", "emu.py", args.rom, "--out", out,
                         "--script", "tools/debug/warp.lua", "--script", "tools/debug/viewer.lua",
-                        "--var", f"SCENE='{SCENE[entry]}'", "--var", f"START={START}", "--debugger",
-                        "--frames", str(START + STEP * count + 60)],
+                        "--var", f"SCENE='{SCENE[entry]}'", "--var", f"START={start}", "--debugger",
+                        "--frames", str(start + STEP * count + 60)],
                        cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
                        errors="replace")
     log = os.path.join(out, "log.txt")
@@ -60,6 +62,7 @@ def main():
     ap.add_argument("--rom", default=CUE)
     ap.add_argument("--out", default="work/qa/view")
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--start", type=int, help=f"frame of the first string (default {START}, later for a few scenes)")
     ap.add_argument("entries", nargs="*", type=int)
     args = ap.parse_args()
     os.chdir(ROOT)

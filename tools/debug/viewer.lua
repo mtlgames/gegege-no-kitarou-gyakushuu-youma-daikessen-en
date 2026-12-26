@@ -35,13 +35,13 @@ local function show(n)
     0x3C088010,            -- lui t0, 0x8010
     0x8D090060,            -- lw t1, 0x60(t0)     the "box made" flag (FLAG)
     0,
-    0x15200009,            -- bnez t1, +9 (to "show")
+    0x15200005,            -- bnez t1, +5 (to "place")
     0,
     0x24090001,            -- li t1, 1
     0xAD090060,            -- sw t1, 0x60(t0)
     jal(MAKE_BOX),         -- a stage whose intro has no dialogue has no text sprites: make them
     0,
-    0x24040000,            -- li a0, 0
+    0x24040000,            -- place: li a0, 0 (every time: a cutscene running behind the viewer moves the box)
     0x3C050028,            -- lui a1, 0x28
     jal(PLACE_BOX),
     0x3C0600C0,            -- lui a2, 0xc0 (delay slot): the place every stage gives the dialogue box
