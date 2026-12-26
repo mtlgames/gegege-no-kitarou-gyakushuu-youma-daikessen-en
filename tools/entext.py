@@ -51,6 +51,9 @@ EXE_STRINGS = {
 }
 WARNING_RECORD = 0x800E5F24  # u16 x, u16 y, u32 string
 WARNING_CORNER = 16, 84      # letters are 17 px apart, lines 18
+WARNING_ORIGINAL = 80, 92, 0x8002334C  # the record as the dump has it
+# Everything that points into the warning's room once it is patched: the record above and the English twin's own
+WARNING_READERS = {(0x800E5F28, 0x800232F8), (0x800E5F34, 0x800232F8)}
 TORTURE = ("026.00", "026.01")  # the marker build shows every glyph in these two, instead of the marker line
 
 
@@ -156,6 +159,9 @@ def warning_marker():
 def patch_exe(exe, files, markers=False):
     """The EXE with its two strings in English."""
     out = bytearray(exe)
+    record = struct.unpack_from("<HHI", out, WARNING_RECORD - fad.EXE_BASE)
+    if record != WARNING_ORIGINAL:
+        raise ValueError(f"the warning record is {record}, expected {WARNING_ORIGINAL}: not the original EXE")
     all_texts = texts(files, markers)
     for key, (addr, size, _, _) in EXE_STRINGS.items():
         group, text = all_texts[key]

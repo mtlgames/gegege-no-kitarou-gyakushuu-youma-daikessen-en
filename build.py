@@ -14,6 +14,7 @@ import argparse
 import glob
 import os
 import shutil
+import struct
 import subprocess
 import sys
 
@@ -26,6 +27,8 @@ import gametext  # noqa: E402
 import gfx  # noqa: E402
 
 NAME = "kitarou_en"
+# What src/text.asm writes: the drawer it replaces, and the one call into it (jal 0x80033818) that it rewrites
+DRAWER, CALL, ORIGINAL_CALL = (0x80033794, 0x8003393C), 0x8003377C, 0x0C00CE06
 
 
 def tool(name):
@@ -93,6 +96,9 @@ def build(out, edits=True, markers=False):
     tree = os.path.join(work, "tree")
     exe_path, fad_path = os.path.join(tree, fad.EXE_NAME), os.path.join(tree, fad.FAD_NAME)
     exe = read(exe_path)
+    call = struct.unpack_from("<I", exe, CALL - fad.EXE_BASE)[0]
+    if call != ORIGINAL_CALL:
+        sys.exit(f"the drawer's call at {CALL:#x} is {call:#010x}, expected {ORIGINAL_CALL:#010x}")
     entries = [fad.unpack_entry(e) for e in fad.entries(exe, read(fad_path))]
     if edits:
         entries = insert_text(entries, markers)

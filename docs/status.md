@@ -7,9 +7,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   3 Identity build. 4 Extract (`script/*.json`, 582 strings). 5 Engine and marker build (`tools/debug/marker.py`; the
   marker build keeps the original pictures). 6 Translate: `tools/phase6.py` passes (script lint, text fit, story pass of
   11 chapters by codex, all 43 survey rows redrawn by `tools/gfx.py`). codex also reviewed the redraws: no Critical, all
-  Important fixed; the Minors left are listed below. 7 Insert, fit, check: `tools/phase7.py` passes (phase 6 plus
-  `tools/romcheck.py`: disc, EXE, archive and picture diff against the dump; `docs/polish.md` ticked). The boss bar
-  now reads "Vampire Dracula" (new cell at u56 v216 of page 0xD, seen in the fight).
+  Important fixed; the Minors left are listed below. 7 Insert, fit, check: `tools/phase7.py` passes (`check.py`,
+  `phase6.py`, box gate, `romcheck.py --scan`; `docs/polish.md` ticked). The boss bar now reads "Vampire Dracula"
+  (new cell at u56 v216 of page 0xD, seen in the fight). The phase 7 review's 4 Important and 2 Minor findings are
+  fixed: built text walked string by string, sprite tables and EXE writes checked byte for byte
+  (`docs/gfx_records.tsv`), lint and fit in the hook's check, box gate and Japanese scan in phase 7, `romdiff.py`
+  vendored. Not yet re-reviewed.
 - **Seen in the emulator with this text and these pictures:** title, menu, options, house menu, letter, map (2 of 15 place
   labels), save, encyclopedia list and page, pause, boss names Kaminari, Tantanbo, Gashadokuro and Vampire Dracula, castle banner,
   prologue, start and end of the credits, results with one stamp.

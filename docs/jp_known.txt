@@ -1,0 +1,6 @@
+# Runs jp_left.py finds in the built EXE that are no text (file offset; tools/romcheck.py --scan). All four sit in the
+# character tables at 0x800E6800-0x800E6970, which list the font's codes in order, unchanged from the dump.
+c700b   # "けだはまろ": the low bytes of the hiragana rows, read one byte out of step, first table
+c701f   # "ェザヅフャヲ": the same for the katakana rows, first table
+c712b   # "けだはまろ": hiragana rows, second copy of the table
+c713f   # "ェザヅフャヲ": katakana rows, second copy of the table

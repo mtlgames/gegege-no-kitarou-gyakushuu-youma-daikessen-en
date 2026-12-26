@@ -12,4 +12,5 @@ One line each: the reference file it belongs in, then the fact.
 - `emulator-qa.md` §Debug tool: a menu route with 100 frames before the next press missed it in 1 run of 3 of the same build; leave 200 after a screen change.
 - `setup.md`: image names with spaces and `!` are awkward in nested quoting (doctor.py --smoke); a small `tools/smoke.py` avoids it.
 - `graphics.md` §Edit and re-import: labels cropped to their ink sit at different heights when they share a line ("Letter from" + "a Young Monk"); crop to the font's capital-to-descender box instead.
+- `pipeline.md` §Checks: `jp_left.py --slots` over full-width English (BIOS-font strings) reports it as kanji, read one byte out of step; add `--dbcs`.
 - `platform-ps1.md`: sprite records can say 4 bpp while the code draws the group at 8 bpp; if a sheet shows noise, render the group at the other depth before doubting the offsets.

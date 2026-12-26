@@ -12,8 +12,12 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join("work", "qa", "story")
 OLD, NEW = "Leave it to me, Kitaro-san!", "Leave this to me, Kitaro-san!"
+# qa_gate.py is the skill's (where tools/skill.py looks for it): a clone without it skips this and checks the rest
+SKILL = os.environ.get("TRANSLATE_SKILL") or os.path.expanduser(
+    "~/.claude/plugins/marketplaces/retro-translation/skills/translate-retro-game")
 
 
+@unittest.skipUnless(os.path.isfile(os.path.join(SKILL, "SKILL.md")), "the translate-retro-game skill is not installed")
 class StoryReview(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
