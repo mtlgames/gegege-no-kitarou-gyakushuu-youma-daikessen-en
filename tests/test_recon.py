@@ -66,7 +66,8 @@ class Recon(unittest.TestCase):
 
     def test_survey_lists_every_text_image(self):
         """Each entry the static sweep found Japanese in has a row in the graphics survey."""
-        doc = open(os.path.join(ROOT, "docs", "re", "graphics.md"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "docs", "re", "graphics.md"), encoding="utf-8") as f:
+            doc = f.read()
         rows = set(re.findall(r"^\| (\d{3})_\d", doc, re.M))
         want = [0, 23, 24, 55, 68, 69, *range(77, 86), *range(97, 122)]
         self.assertEqual(rows, {f"{n:03d}" for n in want})
