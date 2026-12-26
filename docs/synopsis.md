@@ -46,7 +46,8 @@ scripts: 040.json 041.json 046.json
 
 ## Hundredfoot Village and Yokai Castle
 Omukade takes revenge on humans who kill centipedes for medicine. Then Tantanbo, back from hell, reveals he sent the other yokai to
-buy time. 055.06 Kamaitachi, 07 Futakuchi-Onna, 08 Tantanbo, 09 Kamaitachi.
+buy time. 055.06 Kamaitachi, 07 Futakuchi-Onna, 08 Tantanbo, 09 and 10 Medama-Oyaji (the game's name box: 09 is him
+bristling at the villains for belittling his son). Speakers of the other lines: `tools/speakers.py`.
 scripts: 051.json 053.json 055.json 058.json
 
 ## Flying Yokai Castle
