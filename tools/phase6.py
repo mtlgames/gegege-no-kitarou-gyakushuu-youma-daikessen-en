@@ -9,8 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = {
     "script lint": ["tools/batches.py", "lint"],
     "text fit": ["tools/entext.py", "check"],
-    "story pass": ["tools/skill.py", "qa_gate.py", "check", "work/qa/story/manifest.tsv", "work/qa/story/verdicts",
-                   "--polish", "docs/polish.md"],
+    "story pass": ["tools/story_review.py", "check"],
     "graphics": ["tools/gfx.py", "check"],
 }
 

@@ -50,7 +50,7 @@ TOKEN = re.compile(r"\[(?:n|c|x=\d+)\]")  # entext's tags only: "[Brain]" is a h
 FREE = {"[n]", *re.findall(r"\[x=\d+\]", entext.choice_line())}  # layout codes the English may place freely
 VARIABLE = r"\[var[^\]]*\]"  # a number the game draws: "1st" comes out as "1th" (this game has none)
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text: EN keeps JP's conversions in order
-HONORIFICS = {"さん": "-san", "どん": "-don"}  # per the glossary ruling
+HONORIFICS = {"さん": "-san", "どん": "-don", "様": "-sama"}  # per the glossary ruling
 NEWLINE = "[n]"  # how the script writes a line break inside en
 PADS = {"[c]", entext.ICON}  # codes that draw a blank cell: placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)

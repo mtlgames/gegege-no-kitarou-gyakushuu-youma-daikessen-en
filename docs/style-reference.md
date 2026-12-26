@@ -11,7 +11,7 @@ in shouts; `!?` and `!!` follow the Japanese.
 | Sunakake-Babaa | わし, お主, のじゃ | brisk granny: "you hear?", "a dose of my special sand" |
 | Konaki-Jijii | わし, のじゃ | mild old man: "old me", "as you well know" |
 | Neko-Musume | あたし, わ, のよ | lively girl: "you call me!", "a taste of these claws" |
-| Nezumi-Otoko | オレ, ねぇ, おめぇ, 鬼太公 | sly slacker: "old pal", "ya", "Heh heh", "the great Nezumi-Otoko" |
+| Nezumi-Otoko | オレ, ねぇ, おめぇ, 鬼太公 | sly slacker: "old pal", "ya", "Heh heh", "Nezumi-Otoko-sama" (of himself) |
 | Ittan-Momen | おいどん, ばい, んしゃい, 鬼太郎どん | Kyushu dialect as a Southern drawl: "y'all", "ol' me", "holler", "y'hear" |
 | Nurikabe | ぬりかべ～, short clipped phrases | few words, no articles: "Me block all attacks" |
 | Yagyo-san | 何者じゃ, ぬかす | pompous old guard: "Who goes there!?", "Silence!!" |

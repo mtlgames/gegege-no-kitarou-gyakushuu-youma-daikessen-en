@@ -3,8 +3,8 @@
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: kept, hyphenated (Kitaro-san, Kitaro-don). Name order: Western (given name first).
-- Romanisation source: official English names where they exist, else Hepburn without macrons.
+- Honorifics: kept, hyphenated (Kitaro-san, Kitaro-don, Nezumi-Otoko-sama). Name order: Western (given name first).
+- Romanisation source: official English names where they exist, else an earlier fan patch's, else Hepburn without macrons.
 - Credits: English.
 - Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
 
