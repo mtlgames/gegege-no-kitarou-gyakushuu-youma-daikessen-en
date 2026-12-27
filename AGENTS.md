@@ -15,7 +15,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Debug:    `python -X utf8 tools/debug/check.py [--rom CUE]` (all scene states in `work/states/`, edited saves, every string through the dialogue box via `viewall.py`; save editor `tools/debug/save.py`; notes `docs/re/debug.md`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (all gates, patch, re-apply, audit, `release/*.zip`; zip README `docs/release/README.md`; never publish without the user)
 - Playtest: `docs/playtester-brief.md`; who says each line `tools/speakers.py`; findings `docs/bugs.md`
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - After a clone: `git config core.hooksPath tools/hooks`, then `python -X utf8 tools/skill.py fetch_emu.py <pcsx|psx-bios|mkpsxiso|armips|xdelta3>` for each tool.
 
 ## Paths
